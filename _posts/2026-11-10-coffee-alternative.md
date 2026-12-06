@@ -104,3 +104,15 @@ way, so I am avoiding methods that could spike my caffeine intake and
 accidentally make me dependent.
 
 Please let me know if you have any recommendations...
+
+## Update
+
+A couple weeks lated, I learned about guaraná powder. It's caffeinated, doesn't
+taste like much, and dissolves fine in water. It's easy to dose. It's been my
+primary caffeine.
+
+My only big concern was being able to travel with it, but it's small enough
+that the TSA doesn't complain. It's ~$15 for a couple hundred grams, which
+should last for months.
+
+When I want something carbonated, I put it in Spindrift.
