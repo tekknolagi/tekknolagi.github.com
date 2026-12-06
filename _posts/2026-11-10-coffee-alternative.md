@@ -107,7 +107,7 @@ Please let me know if you have any recommendations...
 
 ## Update
 
-A couple weeks lated, I learned about guaraná powder. It's caffeinated, doesn't
+A couple weeks later, I learned about guaraná powder. It's caffeinated, doesn't
 taste like much, and dissolves fine in water. It's easy to dose. It's been my
 primary caffeine.
 
