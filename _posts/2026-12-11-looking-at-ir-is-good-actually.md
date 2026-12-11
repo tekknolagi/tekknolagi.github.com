@@ -1,6 +1,7 @@
 ---
 title: Looking at IR is good, actually
 layout: post
+co_authors: Hartley McGuire
 canonical_url: "https://railsatscale.com/2026-12-11-looking-at-ir-is-good-actually/"
 ---
 
