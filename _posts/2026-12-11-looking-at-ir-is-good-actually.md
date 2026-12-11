@@ -142,7 +142,7 @@ If it *doesn't* manage to execute its fast path, it is equivalent to trying
 again/re-dispatching as if the opcode were actually `opt_send_without_block`
 (`CALL_SIMPLE_METHOD`).
 
-[first ZJIT post]: /2025-05-14-merge-zjit/#yarv
+[first ZJIT post]: /blog/merge-zjit/#yarv
 
 ```c
 /* optimized X==Y. */
@@ -282,7 +282,7 @@ we should also go look at how YJIT implements `opt_eq`.
 
 [^ugh-send]: You can also do silly things like `a.send(:==, b)` and
     `a.public_send(:==, b)`, but we [really don't recommend it if you a-priori
-    know the method name](/2026-10-21-rails-is-a-jit-compiler/).
+    know the method name](/blog/rails-is-a-jit-compiler/).
 
 Behold,
 [`gen_opt_eq`](https://github.com/ruby/ruby/blob/2dbfd76babfd5121c814f756d394ac561835051d/yjit/src/codegen.rs#L3814).
@@ -694,7 +694,7 @@ test_equal_p(1)
 test_equal_p(1)
 ```
 
-Check out the [iongraph viewer](zjit_iongraph_86749.html) and flip between the
+Check out the [iongraph viewer](/assets/html/zjit_iongraph_86749.html) and flip between the
 functions.
 
 If you either pick through the HIR manually (...don't do that) or use something
@@ -800,7 +800,7 @@ PatchPoints](https://github.com/ruby/ruby/pull/20034). This is primarily
 motivated by getting PatchPoints outside of inlined frames so that we can do
 better inline frame elision, but it also helps here!
 
-[Kevin]: /authors/kevin-menard/
+[Kevin]: https://railsatscale.com/authors/kevin-menard/
 
 The PR moves PatchPoints, yes, and it also gives them different Snapshot
 instructions if it moves them up above the Snapshot they were originally
