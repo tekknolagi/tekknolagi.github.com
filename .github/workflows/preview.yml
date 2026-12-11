@@ -28,7 +28,7 @@ jobs:
         uses: superfly/fly-pr-review-apps@1.2.1
         with:
           name: bernsteinbear-com-pr-${{ github.event.number }}
-          region: ewr
+          region: iad
           org: personal
         env:
           DOCKER_BUILDKIT: 1
