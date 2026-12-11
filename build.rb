@@ -246,6 +246,10 @@ module JekyllFilters
     input.to_s.gsub(/\s+/, " ").strip
   end
 
+  def jsonify(input)
+    input.to_json
+  end
+
   # {{ items | where_exp: "item", "item.index != true" }}
   def where_exp(input, variable, expression)
     condition = template("{% if #{expression} %}true{% endif %}")
@@ -444,6 +448,9 @@ class Site
       "pages" => @pages.map(&:data),
       "blog_lisp" => @blog_lisp.map(&:data),
       "recipes" => @recipes.map(&:data),
+      "data" => Dir.glob("_data/*.json", base: SRC).to_h do |path|
+        [basename(path), JSON.parse(File.read(File.join(SRC, path)))]
+      end,
     )
   end
 
@@ -611,6 +618,7 @@ WATCHED = [
   "_recipes/*.md",
   "_layouts/*",
   "_includes/*",
+  "_data/*",
   "*.{md,html,xml}",
   "{#{STATIC.join(",")}}{,/**/*}",
 ].freeze
