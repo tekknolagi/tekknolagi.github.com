@@ -1,12 +1,12 @@
 media:
   input: public/uploads
-  output: /uploads
+  output: /assets/img
 
 content:
   - name: posts
     label: Blog posts
     type: collection
-    path: content/posts
+    path: _posts
     view:
       fields: [title, date]
       default: { sort: date, order: desc }
