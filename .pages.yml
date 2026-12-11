@@ -16,8 +16,6 @@ content:
         required: true
       - name: date
         type: date
-      - name: cover
-        type: image
       - name: seo
         component: seo
       - name: body
