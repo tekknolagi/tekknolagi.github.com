@@ -1,0 +1,24 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: content/posts
+    view:
+      fields: [title, date]
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: date
+        type: date
+      - name: cover
+        type: image
+      - name: seo
+        component: seo
+      - name: body
+        type: rich-text
