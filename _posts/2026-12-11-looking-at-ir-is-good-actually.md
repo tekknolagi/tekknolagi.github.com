@@ -1,10 +1,10 @@
 ---
 title: Looking at IR is good, actually
-author: [Hartley McGuire, Max Bernstein]
-published: true
-# Add custom words for spell checker to ignore on the line below
-# cspell:words ZJIT ZJIT's computahh insns putobject spritely cfunc Qundef Qtrue Qfalse RBOOL RBIMPL UNREDEFINED FLONUM immediates metaprogrammer metajit fixnums comptime callsite BLOCKARG sendish introspectable elidable patchpoints iongraph effectful iseq snum
+layout: post
+canonical_url: "https://railsatscale.com/2026-12-11-looking-at-ir-is-good-actually/"
 ---
+
+*Originally published on [Rails At Scale]({{ page.canonical_url }}).*
 
 Pencils up!
 
