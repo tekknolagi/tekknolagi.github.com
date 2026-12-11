@@ -101,7 +101,7 @@ def dot_equal_p(x) = true.equal?(x)
 
 And here is the interpreter's bytecode for the two methods:
 
-{% highlight text mark_lines="9 17" %}
+```text
 $ ruby --dump=insns ~/tmp/eq.rb
 ... skipping the main method ...
 
@@ -121,7 +121,7 @@ local table (size: 1, argc: 1 [opts: 0, rest: -1, post: 0, block: -1, kw: -1@-1,
 0004 opt_send_without_block                 <calldata!mid:equal?, argc:1, ARGS_SIMPLE>
 0006 leave                                  [Re]
 $
-{% endhighlight %}
+```
 
 There's a bunch of metadata we don't care about right now but the operative
 difference is that `eq` has this `opt_eq` opcode[^opt-eq-history] whereas
@@ -620,7 +620,7 @@ dot_equal_p(1)
 
 and here is the HIR:
 
-{% highlight text mark_lines="41" %}
+```text
 $ ~/Documents/code/ruby/build-dev/miniruby --zjit-dump-hir --zjit-call-threshold=2 ~/tmp/eq.rb
 Optimized HIR:
 fn eq@/Users/emacs/tmp/eq.rb:1:
@@ -665,7 +665,7 @@ bb3(v9:BasicObject, v10:BasicObject):
   CheckInterrupts
   Return v29
 $
-{% endhighlight %}
+```
 
 You might notice that the two have nearly the same HIR: mostly wrappers around
 `IsBitEqual` and `BoxBool`. The difference between the two is *very subtle*,
@@ -711,7 +711,7 @@ two real changes:
     seemingly-magically keep instructions alive. The extra `PatchPoints
     NoEPEscape` is keeping the `v59 = BoxBool` alive.
 
-{% highlight diff mark_lines="6" %}
+```diff
 -  PatchPoint MethodRedefined(TrueClass@0x104df0c00, ==@0x8c, cme:0x104dd48e8)
 -  v57:CBool = IsBitEqual v21, v12
 -  CondBranch v57, bb5(), bb4()
@@ -720,7 +720,7 @@ two real changes:
 +  v59:BoolExact = BoxBool v58
 +  PatchPoint NoEPEscape(test_equal_p)
 +  CondBranch v58, bb5(), bb4()
-{% endhighlight %}
+```
 
 The PatchPoint is the head scratcher. We insert PatchPoints after every
 potentially effectful (non-`leaf`) operation so that we can pretend local
