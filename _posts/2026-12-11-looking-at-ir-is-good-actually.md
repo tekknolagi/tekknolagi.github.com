@@ -101,7 +101,7 @@ def dot_equal_p(x) = true.equal?(x)
 
 And here is the interpreter's bytecode for the two methods:
 
-```text
+```
 $ ruby --dump=insns ~/tmp/eq.rb
 ... skipping the main method ...
 
@@ -620,7 +620,7 @@ dot_equal_p(1)
 
 and here is the HIR:
 
-```text
+```
 $ ~/Documents/code/ruby/build-dev/miniruby --zjit-dump-hir --zjit-call-threshold=2 ~/tmp/eq.rb
 Optimized HIR:
 fn eq@/Users/emacs/tmp/eq.rb:1:
