@@ -1,5 +1,5 @@
 app = "bernsteinbear-com"
-primary_region = "ewr"
+primary_region = "iad"
 
 [build]
   build-target = "web"
