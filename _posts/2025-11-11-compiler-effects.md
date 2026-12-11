@@ -342,9 +342,7 @@ like this made it make a lot more sense for me.
     while writing my post on [value numbering](/blog/value-numbering/), I
     realized that heap-range-subtype is literally the same as checking dominance with
     pre-order-post-order comparison. This in retrospect makes a lot of sense.
-    It's just a tree.
-
-    <!-- (For more, see [Tree numbering](/tree-numbering/). -->
+    It's just a tree. For more, see [Tree numbering](/tree-numbering/).
 
 <!--
 So how do we compute subtyping relationships with `HeapRange`s? We check range
