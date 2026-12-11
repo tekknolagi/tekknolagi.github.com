@@ -113,11 +113,11 @@ function insert(event) {
 const isBlocked = (event) => blocked.has(event.id) || blocked.has(event.pubkey);
 
 // Resolves once any relay accepts the event.
-const sockets = [];
+const sockets = new Map(); // relay url -> socket
 const pending = new Map(); // event id -> { resolve, reject, waiting, reason }
 
 function publish(event) {
-  const open = sockets.filter((socket) => socket.readyState === WebSocket.OPEN);
+  const open = [...sockets.values()].filter((socket) => socket.readyState === WebSocket.OPEN);
   if (!open.length) return Promise.reject(new Error("not connected to any relay"));
   return new Promise((resolve, reject) => {
     pending.set(event.id, { resolve, reject, waiting: open.length });
@@ -126,10 +126,16 @@ function publish(event) {
   });
 }
 
-function connect(url) {
+// Stay subscribed for live comments. If the connection drops, reconnect with
+// exponential backoff: after 1s, 2s, 4s, ... up to a minute.
+function connect(url, delay = 1000) {
   const socket = new WebSocket(url);
-  sockets.push(socket);
-  socket.onopen = () => socket.send(JSON.stringify(["REQ", "comments", { kinds: [COMMENT_KIND], "#I": [page] }]));
+  sockets.set(url, socket);
+  socket.onopen = () => {
+    delay = 1000;
+    socket.send(JSON.stringify(["REQ", "comments", { kinds: [COMMENT_KIND], "#I": [page] }]));
+  };
+  socket.onclose = () => setTimeout(() => connect(url, Math.min(delay * 2, 60000)), delay);
   socket.onmessage = async (message) => {
     let type, a, b, c;
     try { [type, a, b, c] = JSON.parse(message.data); } catch { return; }
@@ -148,4 +154,4 @@ function connect(url) {
 const blocked = new Set(JSON.parse(root.dataset.blocked) || []);
 for (const event of JSON.parse(root.dataset.comments) || []) insert(event);
 root.append(renderForm(null));
-relays.forEach(connect);
+for (const relay of relays) connect(relay);
