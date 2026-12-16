@@ -21,8 +21,8 @@
     "header_description": "",
     "followers_count": 637,
     "following_count": 292,
-    "statuses_count": 1595,
-    "last_status_at": "2026-12-12",
+    "statuses_count": 1600,
+    "last_status_at": "2026-12-16",
     "hide_collections": false,
     "show_media": true,
     "show_media_replies": true,
@@ -83692,6 +83692,165 @@
           "blurhash": "UMNwWX%g%2?b_NoLj@az?bWARjj@^,MyRjt7"
         }
       ],
+      "mentions": [],
+      "tags": [],
+      "emojis": [],
+      "tagged_collections": [],
+      "quote": null,
+      "card": null,
+      "poll": null,
+      "quote_approval": {
+        "automatic": [
+          "public"
+        ],
+        "manual": [],
+        "current_user": "denied"
+      }
+    },
+    "117793707801776163": {
+      "id": "117793707801776163",
+      "created_at": "2026-12-16T02:49:00.235Z",
+      "in_reply_to_id": "117793701078209348",
+      "in_reply_to_account_id": "112590186815075119",
+      "sensitive": false,
+      "spoiler_text": "",
+      "visibility": "public",
+      "language": "en",
+      "uri": "https://mastodon.social/users/tekknolagi/statuses/117793707801776163",
+      "url": "https://mastodon.social/@tekknolagi/117793707801776163",
+      "replies_count": 0,
+      "reblogs_count": 0,
+      "favourites_count": 1,
+      "quotes_count": 0,
+      "edited_at": null,
+      "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.well.com/@rk\" class=\"u-url mention\">@<span>rk</span></a></span> always be blogging</p>",
+      "reblog": null,
+      "application": {
+        "name": "Mastodon for Android",
+        "website": "https://app.joinmastodon.org/android"
+      },
+      "media_attachments": [],
+      "mentions": [
+        {
+          "id": "112590186815075119",
+          "username": "rk",
+          "url": "https://mastodon.well.com/@rk",
+          "acct": "rk@well.com"
+        }
+      ],
+      "tags": [],
+      "emojis": [],
+      "tagged_collections": [],
+      "quote": null,
+      "card": null,
+      "poll": null,
+      "quote_approval": {
+        "automatic": [
+          "public"
+        ],
+        "manual": [],
+        "current_user": "denied"
+      }
+    },
+    "117793700502317928": {
+      "id": "117793700502317928",
+      "created_at": "2026-12-16T02:47:08.851Z",
+      "in_reply_to_id": "117793697677021890",
+      "in_reply_to_account_id": "1300106",
+      "sensitive": false,
+      "spoiler_text": "",
+      "visibility": "public",
+      "language": "en",
+      "uri": "https://mastodon.social/users/tekknolagi/statuses/117793700502317928",
+      "url": "https://mastodon.social/@tekknolagi/117793700502317928",
+      "replies_count": 0,
+      "reblogs_count": 0,
+      "favourites_count": 1,
+      "quotes_count": 0,
+      "edited_at": null,
+      "content": "<p>Or just ND frickin Jones</p>",
+      "reblog": null,
+      "application": {
+        "name": "Mastodon for Android",
+        "website": "https://app.joinmastodon.org/android"
+      },
+      "media_attachments": [],
+      "mentions": [],
+      "tags": [],
+      "emojis": [],
+      "tagged_collections": [],
+      "quote": null,
+      "card": null,
+      "poll": null,
+      "quote_approval": {
+        "automatic": [
+          "public"
+        ],
+        "manual": [],
+        "current_user": "denied"
+      }
+    },
+    "117793697677021890": {
+      "id": "117793697677021890",
+      "created_at": "2026-12-16T02:46:25.741Z",
+      "in_reply_to_id": "117793696467428131",
+      "in_reply_to_account_id": "1300106",
+      "sensitive": false,
+      "spoiler_text": "",
+      "visibility": "public",
+      "language": "en",
+      "uri": "https://mastodon.social/users/tekknolagi/statuses/117793697677021890",
+      "url": "https://mastodon.social/@tekknolagi/117793697677021890",
+      "replies_count": 2,
+      "reblogs_count": 0,
+      "favourites_count": 2,
+      "quotes_count": 0,
+      "edited_at": null,
+      "content": "<p>And if not in a paper, then in an undocumented V8 tier, or OpenJDK, or Self, or some obscure Lisp implementation that predates my parents</p>",
+      "reblog": null,
+      "application": {
+        "name": "Mastodon for Android",
+        "website": "https://app.joinmastodon.org/android"
+      },
+      "media_attachments": [],
+      "mentions": [],
+      "tags": [],
+      "emojis": [],
+      "tagged_collections": [],
+      "quote": null,
+      "card": null,
+      "poll": null,
+      "quote_approval": {
+        "automatic": [
+          "public"
+        ],
+        "manual": [],
+        "current_user": "denied"
+      }
+    },
+    "117793696467428131": {
+      "id": "117793696467428131",
+      "created_at": "2026-12-16T02:46:07.290Z",
+      "in_reply_to_id": null,
+      "in_reply_to_account_id": null,
+      "sensitive": false,
+      "spoiler_text": "",
+      "visibility": "public",
+      "language": "en",
+      "uri": "https://mastodon.social/users/tekknolagi/statuses/117793696467428131",
+      "url": "https://mastodon.social/@tekknolagi/117793696467428131",
+      "replies_count": 1,
+      "reblogs_count": 0,
+      "favourites_count": 2,
+      "quotes_count": 0,
+      "edited_at": null,
+      "content": "<p>My beliefs basically make me the anti-Schmidhuber:</p><p>If I have an idea about compilers, surely someone must have come up with it first 15 years ago</p>",
+      "reblog": null,
+      "application": {
+        "name": "Mastodon for Android",
+        "website": "https://app.joinmastodon.org/android"
+      },
+      "media_attachments": [],
       "mentions": [],
       "tags": [],
       "emojis": [],
