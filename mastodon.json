@@ -21,7 +21,7 @@
     "header_description": "",
     "followers_count": 638,
     "following_count": 292,
-    "statuses_count": 1603,
+    "statuses_count": 1605,
     "last_status_at": "2026-12-16",
     "hide_collections": false,
     "show_media": true,
@@ -83973,6 +83973,108 @@
           "acct": "met@fosstodon.org"
         }
       ],
+      "tags": [],
+      "emojis": [],
+      "tagged_collections": [],
+      "quote": null,
+      "card": null,
+      "poll": null,
+      "quote_approval": {
+        "automatic": [
+          "public"
+        ],
+        "manual": [],
+        "current_user": "denied"
+      }
+    },
+    "117797118521275566": {
+      "id": "117797118521275566",
+      "created_at": "2026-12-16T17:16:23.682Z",
+      "in_reply_to_id": "117797115236334565",
+      "in_reply_to_account_id": "1300106",
+      "sensitive": false,
+      "spoiler_text": "",
+      "visibility": "public",
+      "language": "en",
+      "uri": "https://mastodon.social/users/tekknolagi/statuses/117797118521275566",
+      "url": "https://mastodon.social/@tekknolagi/117797118521275566",
+      "replies_count": 0,
+      "reblogs_count": 0,
+      "favourites_count": 1,
+      "quotes_count": 0,
+      "edited_at": null,
+      "content": "<p>(we are close to const folding a benchmark due to a recent change in how we do exception handling)</p>",
+      "reblog": null,
+      "application": {
+        "name": "Mastodon for Android",
+        "website": "https://app.joinmastodon.org/android"
+      },
+      "media_attachments": [],
+      "mentions": [],
+      "tags": [],
+      "emojis": [],
+      "tagged_collections": [],
+      "quote": null,
+      "card": null,
+      "poll": null,
+      "quote_approval": {
+        "automatic": [
+          "public"
+        ],
+        "manual": [],
+        "current_user": "denied"
+      }
+    },
+    "117797115236334565": {
+      "id": "117797115236334565",
+      "created_at": "2026-12-16T17:15:33.561Z",
+      "in_reply_to_id": null,
+      "in_reply_to_account_id": null,
+      "sensitive": false,
+      "spoiler_text": "",
+      "visibility": "public",
+      "language": "en",
+      "uri": "https://mastodon.social/users/tekknolagi/statuses/117797115236334565",
+      "url": "https://mastodon.social/@tekknolagi/117797115236334565",
+      "replies_count": 1,
+      "reblogs_count": 0,
+      "favourites_count": 1,
+      "quotes_count": 0,
+      "edited_at": null,
+      "content": "<p>zJIT you have to stop. You optimizer too tough. Your IR too different. Your output is too bad. they\u2019ll kill you</p>",
+      "reblog": null,
+      "application": {
+        "name": "Mastodon for Android",
+        "website": "https://app.joinmastodon.org/android"
+      },
+      "media_attachments": [
+        {
+          "id": "117797113714739026",
+          "type": "image",
+          "url": "https://files.mastodon.social/media_attachments/files/117/797/113/714/739/026/original/8117f82850859aec.png",
+          "preview_url": "https://files.mastodon.social/media_attachments/files/117/797/113/714/739/026/small/8117f82850859aec.png",
+          "remote_url": null,
+          "preview_remote_url": null,
+          "text_url": null,
+          "meta": {
+            "original": {
+              "width": 3416,
+              "height": 1254,
+              "size": "3416x1254",
+              "aspect": 2.7240829346092506
+            },
+            "small": {
+              "width": 792,
+              "height": 291,
+              "size": "792x291",
+              "aspect": 2.7216494845360826
+            }
+          },
+          "description": "Graph of ZJIT performance over time where yesterday it went from ~fine to over 200x faster than the interpreter on the 'throw' benchmark",
+          "blurhash": "UHS?DUxut7xu~qfQWAj[M{jsogfP-:j[j[j["
+        }
+      ],
+      "mentions": [],
       "tags": [],
       "emojis": [],
       "tagged_collections": [],
