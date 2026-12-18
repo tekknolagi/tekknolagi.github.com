@@ -115,7 +115,8 @@ v4:Int = ArrayLength v0
 ```
 
 There are now two guards, even though the second one is redundant. Bummer.
-Let's explore three ways to do guard removal.
+Let's explore three ways to do guard removal. I think they are all interesting
+but come with trade-offs.
 
 ## Value numbering
 
