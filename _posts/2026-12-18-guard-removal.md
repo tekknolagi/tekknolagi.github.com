@@ -120,8 +120,19 @@ but come with trade-offs.
 
 ## Value numbering
 
+You may already have or want to implement a [value
+numbering](/blog/value-numbering/) pass for your compiler.
+
+Also mentioned in [partial SSI](/blog/partial-ssi/).
+
 something something FixnumAdd overflow
 
 ## Canonicalize and rewriting
 
+Mentioned in [partial SSI](/blog/partial-ssi/).
+
+Touched on this in [another partial SSI trick](/blog/more-partial-ssi/).
+
 ## General path-sensitive branch folding
+
+Mentioned in [partial SSI](/blog/partial-ssi/).
