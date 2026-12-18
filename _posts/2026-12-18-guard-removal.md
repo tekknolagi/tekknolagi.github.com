@@ -3,6 +3,8 @@ title: "Three perspectives on guard removal"
 layout: post
 ---
 
+Or, *Guards! Guards!*
+
 When we're talking about compiler IRs, specifically SSA compiler IRs, and
 specifically *optimizing* SSA compiler IRs, we like to get rid of instructions.
 In JITs, we especially like to get rid of "guard" instructions.
@@ -92,3 +94,33 @@ digraph G {
 <object class="svg" type="image/svg+xml" data="/assets/img/array-guard.svg"></object>
 <figcaption>blah</figcaption>
 </figure>
+
+But frequently you don't just have one `a.length`. You have code
+that---sometimes literally, sometimes as a result of other optimization---looks
+like this:
+
+```
+x = a.length
+y = a.length
+```
+
+Which, expanded to the IR form, might look like this:
+
+```
+v0:Object = a
+v1:Array = GuardType v0, Array
+v2:Int = ArrayLength v0
+v3:Array = GuardType v0, Array
+v4:Int = ArrayLength v0
+```
+
+There are now two guards, even though the second one is redundant. Bummer.
+Let's explore three ways to do guard removal.
+
+## Value numbering
+
+something something FixnumAdd overflow
+
+## Canonicalize and rewriting
+
+## General path-sensitive branch folding
