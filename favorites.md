@@ -141,6 +141,7 @@ Here are some websites I like:
 * [mazzo.li](https://mazzo.li/archive.html)
 * [ryanhileman.com](http://ryanhileman.com/)
 * [blitiri.com.ar](https://blitiri.com.ar/)
+* [emreed.net](https://emreed.net/LowTech_Directory)
 
 Some federated networking software:
 
