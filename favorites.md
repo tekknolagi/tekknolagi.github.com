@@ -53,31 +53,6 @@ Here are some websites I like:
 * [blitiri.com.ar](https://blitiri.com.ar/)
 * [emreed.net](https://emreed.net/LowTech_Directory)
 
-Some federated networking software:
-
-* [lotide](https://git.sr.ht/~vpzom/lotide/), an ActivityPub-based forum
-* A bit about [finger](https://zserge.com/posts/small-web/) (see also [plan.cat](https://plan.cat/))
-
-My favorite tea is currently Stash Tea's *Double Bergamot Earl Grey*.
-
-I took some wonderful classes while I was at Tufts. I wholeheartedly recommend
-the following:
-
-* *Internet-scale Distributed Systems* with Noah Mendelsohn, a class that
-  explores how systems are designed and implemented
-* *Functional Programming* with Torsten Grust, a class that dives deep into
-  Haskell's type system and some FP theory
-* *Programming Languages* with Kathleen Fisher, a class about building,
-  proving, and comparing programming languages
-* *Compilers* with Sam Guyer, a class about --- guess what? --- building
-  compilers in ML
-* *Security CTF* with Ming Chow, a half-credit course in which we build a
-  secure device, swap with another school, and then break into theirs
-* *Concurrent Programming* with Mark Sheldon, a class all about concurrency,
-  multithreading, and parallel computation
-* *Machine Structure &amp; Intel Assembly Programming* with Mark Sheldon, in
-  which students spend around 40 hours per week writing obscene quantities of C
-
 I like music featuring the [hammered dulcimer](https://en.wikipedia.org/wiki/Hammered_dulcimer).
 Below is a collection of music (mostly film scores) that includes at least a
 little bit of hammered dulcimer in it:
