@@ -45,6 +45,8 @@ Tried, enjoyed, and repeated frequently by yours truly.
 * [Spiced Chickpea Stew with Coconut and Turmeric](https://www.alisoneroman.com/recipes/spiced-chickpea-stew-with-coconut-and-turmeric/)
   by Alison Roman
   * One pot, delicious
+* [Vegan Sundubu Jjigae](https://naturallynidhi.com/vegan-sundubu-jjigae-korean-soft-tofu-stew/)
+  * One pot, delicious
 
 ## Other text-based recipes
 
