@@ -21,7 +21,7 @@
     "header_description": "",
     "followers_count": 640,
     "following_count": 292,
-    "statuses_count": 1608,
+    "statuses_count": 1609,
     "last_status_at": "2026-12-23",
     "hide_collections": false,
     "show_media": true,
@@ -84461,6 +84461,44 @@
         }
       },
       "application": null,
+      "media_attachments": [],
+      "mentions": [],
+      "tags": [],
+      "emojis": [],
+      "tagged_collections": [],
+      "quote": null,
+      "card": null,
+      "poll": null,
+      "quote_approval": {
+        "automatic": [
+          "public"
+        ],
+        "manual": [],
+        "current_user": "denied"
+      }
+    },
+    "117837305262259359": {
+      "id": "117837305262259359",
+      "created_at": "2026-12-23T19:36:24.713Z",
+      "in_reply_to_id": null,
+      "in_reply_to_account_id": null,
+      "sensitive": false,
+      "spoiler_text": "",
+      "visibility": "public",
+      "language": "en",
+      "uri": "https://mastodon.social/users/tekknolagi/statuses/117837305262259359",
+      "url": "https://mastodon.social/@tekknolagi/117837305262259359",
+      "replies_count": 0,
+      "reblogs_count": 0,
+      "favourites_count": 0,
+      "quotes_count": 0,
+      "edited_at": null,
+      "content": "<p>I love when I put on rice and the whole house smells like rice</p>",
+      "reblog": null,
+      "application": {
+        "name": "Mastodon for Android",
+        "website": "https://app.joinmastodon.org/android"
+      },
       "media_attachments": [],
       "mentions": [],
       "tags": [],
