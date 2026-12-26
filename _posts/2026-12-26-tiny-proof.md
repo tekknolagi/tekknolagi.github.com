@@ -186,11 +186,15 @@ do some proof checking. And I made `Prop` take an int because it would be less
 typing than typing a string. But I made `Var` take a string so I wouldn't
 accidentally confuse the two. It's not that important.
 
-Since we have variables, we should also have variable type environments. This
-gives the names meaning. We will store the environments in an [association
-list](https://en.wikipedia.org/wiki/Association_list). This is equivalent to
-storing them in, say, a hash table, but instead uses a linked list of pairs.
-OCaml makes it very convenient to work with.
+Since we have variables, we should also have variable type environments
+(contexts). This gives the names meaning. We will store the environments in an
+[association list](https://en.wikipedia.org/wiki/Association_list). This is
+equivalent to storing them in, say, a hash table, but instead uses a linked
+list of pairs. OCaml makes it very convenient to work with. Note that this
+linked list is immutable and we're going to be making a lot of partial copies
+of it and prepending to the front a lot. Whenever I say "modify the
+environment" or "add to the environment", I mean "make a new copy with the
+change done on that copy".
 
 ```ocaml
 type ctx = (string * ty) list
