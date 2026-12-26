@@ -409,7 +409,17 @@ let () =
 ;;
 ```
 
-Very nice. But is our checker correct?
+Very nice. But that's kind of all you can do with this little infrastructure.
+Like I said, rocks.
+
+I was kind of expecting that we would be able to do some wizardry and conjure
+meaning from lots of nested lambdas or something but I think we really do need
+more primitive types and expressions to do that. Primitives such as
+product/pair/conjunction/And and sum/either/disjunction/Or.
+
+## And and or
+
+But is our checker correct?
 
 ## Who checks the checker
 
