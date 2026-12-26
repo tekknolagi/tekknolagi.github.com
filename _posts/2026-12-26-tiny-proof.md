@@ -313,7 +313,7 @@ Onto the next rule. This one, number 3, is for typing lambda expressions.
 
 It reads "if we know using a context &Gamma; with the pair (x, &sigma;) added
 to it that an expression e has type &tau;, then a lambda with that typed x to
-that expression has type &sigma;&rarr;&tau;".
+that expression e has type &sigma;&rarr;&tau;".
 
 It's a mouthful but it's saying that we need to bind the parameter name to the
 given parameter type and use that to evaluate the lambda body's type. Then we
@@ -340,3 +340,19 @@ let rec infer (ctx : ctx) (e : expr) : ty =
   </div>
   <span class="rule-name">(4)</span>
 </div>
+
+```ocaml
+let rec infer (ctx : ctx) (e : expr) : ty =
+  match e with
+  (* ... *)
+  | App (f, arg) ->
+      let (param_ty, body_ty) = (match (infer ctx f) with
+        | Imp (l, r) -> (l, r)
+        | _ -> raise (Inference_error "Cannot call non-function")
+      ) in
+      let arg_ty = infer ctx arg in
+      if arg_ty <> param_ty then
+        raise (Inference_error "Type error in function application")
+      else
+        body_ty
+```
