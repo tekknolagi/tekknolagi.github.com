@@ -409,7 +409,7 @@ let () =
 ;;
 ```
 
-Very nice. But this our checker correct?
+Very nice. But is our checker correct?
 
 ## Who checks the checker
 
