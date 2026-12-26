@@ -268,9 +268,35 @@ Let's look at the first one:
   <span class="rule-name">(1)</span>
 </div>
 
-In math-speak, the premise reads "if the pair (x, &sigma;) can be found in the
+In math-speak, the rule reads "if the pair (x, &sigma;) can be found in the
 context &Gamma;, then we can conclude that under &Gamma;, x has type &sigma;".
-This is an association list lookup.
+This is an association list lookup. It means that the result of inferring the
+type of `infer [(Var "x", some_type)] (Var "x")` is `some_type`. Let's fill it
+in.
+
+```ocaml
+let rec infer (ctx : ctx) (e : expr) : ty =
+  match e with
+  | Var name -> List.assoc name ctx
+```
+
+Not so bad! I made it a little nicer on my end with a custom exception but
+that's not necessary:
+
+```ocaml
+exception Inference_error of string
+
+let ctx_get ctx name =
+  match List.assoc_opt name ctx with
+  | Some ty -> ty
+  | None -> raise (Inference_error ("Unbound name " ^ name))
+
+let rec infer (ctx : ctx) (e : expr) : ty =
+  match e with
+  | Var name -> ctx_get ctx name
+```
+
+Onto the next rule. This one, number 3, is for typing lambda expressions.
 
 <div class="rule">
   <div class="inference">
@@ -284,6 +310,22 @@ This is an association list lookup.
   </div>
   <span class="rule-name">(3)</span>
 </div>
+
+It reads "if we know using a context &Gamma; with the pair (x, &sigma;) added
+to it that an expression e has type &tau;, then a lambda with that typed x to
+that expression has type &sigma;&rarr;&tau;".
+
+It's a mouthful but it's saying that we need to bind the parameter name to the
+given parameter type and use that to evaluate the lambda body's type. Then we
+can use that to construct our new implication type.
+
+```ocaml
+let rec infer (ctx : ctx) (e : expr) : ty =
+  match e with
+  (* ... *)
+  | Lam (param, ty, body) ->
+    Imp(ty, infer (ctx_bind ctx param ty) body)
+```
 
 <div class="rule">
   <div class="inference">
