@@ -360,3 +360,57 @@ let rec infer (ctx : ctx) (e : expr) : ty =
       else
         body_ty
 ```
+
+TODO explain
+
+And that is, perhaps somwhat confusingly, it. We have built a proof checker.
+Let's check some proofs.
+
+## Check yourself
+
+Well, we can start off by proving that theorem from the beginning of the post!
+Since we can handle propositions and implications, we can do it.
+
+We start off kind of similarly to Lean by introducing our theorem signature.
+First we come up with some distinct props `a`, `b`, and `c`. Then we come up
+with our expected type, an ADT encoding of `(A -> B) -> (B -> C) -> (A -> C)`.
+It's all nested because there are invisible parentheses[^river-stlc] around the
+implication. So it's really `(A -> B) -> ((B -> C) -> (A -> C))`.
+
+[^river-stlc]: Fun fact: when I made my first friend named River at [Recurse
+    Center]({{ site.rc_scout }}), he was working on a STLC implementation. Not
+    only that but he was also working on an STLC [pretty
+    printer](https://k-monk.org/blog/minimal-parenthesization-of-lambda-terms/)!
+    Wow.
+
+Then you fill in your proof/function. We can pretty much just copy our Lean
+implementation into STLC in our little ADT. Our syntax requires manually
+annotating lambda parameter types, so we also add those (the `Imp (a, b)`,
+etc).
+
+Then we check that the actual type matched the expected type. If it did, we
+proved it!
+
+```ocaml
+let () =
+    let a = Prop 0 in
+    let b = Prop 1 in
+    let c = Prop 2 in
+    let expected = (Imp (Imp (a, b), Imp (Imp (b, c), Imp (a, c)))) in
+
+    let actual = infer []
+      (Lam ("ab", (Imp (a, b)),
+       Lam ("bc", (Imp (b, c)),
+       Lam ("ha", a,
+         (App ((Var "bc"), (App (Var "ab", Var "ha"))))
+         )))) in
+
+    assert (actual = expected)
+;;
+```
+
+Very nice. But this our checker correct?
+
+## Who checks the checker
+
+## Tactics
