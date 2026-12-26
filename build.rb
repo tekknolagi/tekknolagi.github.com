@@ -664,8 +664,9 @@ def serve(port:, future:)
 
   build(future: future)
 
+  host = "0.0.0.0"
   server = WEBrick::HTTPServer.new(
-    BindAddress: "127.0.0.1",
+    BindAddress: host,
     Port: port,
     # For the browser to apply assets/rss.xsl to feed.xml.
     MimeTypes: WEBrick::HTTPUtils::DefaultMimeTypes.merge("xsl" => "text/xsl"),
@@ -679,7 +680,7 @@ def serve(port:, future:)
   trap("INT") { server.shutdown }
 
   watcher = Thread.new { rebuild_on_change(future: future) }
-  puts "Serving #{DEST} at http://127.0.0.1:#{port}/ (Ctrl-C to stop)"
+  puts "Serving #{DEST} at http://#{host}:#{port}/ (Ctrl-C to stop)"
   server.start
   watcher.kill
 end
