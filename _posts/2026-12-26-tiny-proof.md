@@ -185,3 +185,141 @@ I also chose to call the constructors `Prop` and `Imp` because the goal is to
 do some proof checking. And I made `Prop` take an int because it would be less
 typing than typing a string. But I made `Var` take a string so I wouldn't
 accidentally confuse the two. It's not that important.
+
+Since we have variables, we should also have variable type environments. This
+gives the names meaning. We will store the environments in an [association
+list](https://en.wikipedia.org/wiki/Association_list). This is equivalent to
+storing them in, say, a hash table, but instead uses a linked list of pairs.
+OCaml makes it very convenient to work with.
+
+```ocaml
+type ctx = (string * ty) list
+```
+
+The last thing we do (really!) is to write a function to check the the proof. I
+called mine `infer` because it's inferring the type of the given expression.
+
+```ocaml
+let rec infer (ctx : ctx) (e : expr) : ty = ...
+```
+
+In order to check the types, we have to go see how the STLC is even defined.
+What are its mathematical rules? Back to Wikipedia...
+
+Oh no, flashbacks to COMP 105. Okay. Typing rules. We'll look at 1, 3, and 4
+since we are not implementing constants.
+
+The way you read these things is that you have a certain set of givens above
+the horizontal line and then from those you can conclude the things below the
+horizontal line.
+
+Let's look at the first one:
+
+  <!--
+  .rule {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: "Times New Roman", Cambria, serif;
+    font-size: 1.15rem;
+    margin: 1rem;
+  }
+  .inference {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .premises {
+    display: flex;
+    gap: 1.5rem;
+    padding: 0 0.4rem 0.25rem;
+    /*border-bottom: 1.5px solid currentColor;
+    */
+  }
+  .conclusion {
+    padding: 0.25rem 0.4rem 0;
+    border-top: 1.5px solid currentColor;
+  }
+  .rule-name {
+    font-variant: small-caps;
+    font-size: 0.95rem;
+  }
+  -->
+
+<style>
+  .rule {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: "STIX Two Math", "Latin Modern Math", "Cambria Math", "Times New Roman", serif;
+    font-size: 1.2rem;
+    margin: 1rem;
+  }
+  .rule var {
+    font-style: italic;
+    padding-right: 0.05em;
+  }
+  .inference {
+    display: inline-grid;
+    justify-items: center; /* Centers the narrower row */
+  }
+  .premises {
+    display: flex;
+    gap: 1.5rem;
+    padding: 0 0.4rem 0.25rem;
+  }
+  /* Replaces border-bottom/border-top and always spans 100% of the widest row */
+  .bar {
+    width: 100%;
+    height: 1.5px;
+    background-color: currentColor;
+  }
+  .conclusion {
+    padding: 0.25rem 0.4rem 0;
+  }
+  .rule-name {
+    font-variant: small-caps;
+    font-size: 0.95rem;
+  }
+</style>
+
+<div class="rule">
+  <div class="inference">
+    <div class="premises">
+      <span>x: &sigma; &isin; &Gamma;</span>
+    </div>
+    <div class="bar"></div>
+    <div class="conclusion">
+      &Gamma; &vdash; x: &sigma;
+    </div>
+  </div>
+  <span class="rule-name">(1)</span>
+</div>
+
+
+<div class="rule">
+  <div class="inference">
+    <div class="premises">
+      <span>&Gamma;, x: &sigma; &vdash; e: &tau;</span>
+    </div>
+    <div class="bar"></div>
+    <div class="conclusion">
+      <span>&Gamma; &vdash; (&lambda;x: &sigma;.e): (&sigma;&rarr;&tau;)</span>
+    </div>
+  </div>
+  <span class="rule-name">(3)</span>
+</div>
+
+<div class="rule">
+  <div class="inference">
+    <div class="premises">
+      <span>&Gamma; &vdash; e<sub>1</sub> : &sigma;&rarr;&tau;</span>
+      <span>&Gamma; &vdash; e<sub>2</sub> : &sigma;</span>
+    </div>
+    <div class="bar"></div>
+    <div class="conclusion">
+      &Gamma; &vdash; e<sub>1</sub> e<sub>2</sub> : &tau;
+    </div>
+  </div>
+  <span class="rule-name">(4)</span>
+</div>
