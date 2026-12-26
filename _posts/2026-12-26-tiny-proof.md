@@ -204,7 +204,10 @@ let rec infer (ctx : ctx) (e : expr) : ty = ...
 ```
 
 In order to check the types, we have to go see how the STLC is even defined.
-What are its mathematical rules? Back to Wikipedia...
+What are its mathematical rules? We will use these rules to fill in the pattern
+matching over the `expr` type to tell us how we handle each case of `Var`,
+`Lam`, and `App`. With any luck, they should map pretty neatly to OCaml code.
+Back to Wikipedia...
 
 Oh no, flashbacks to COMP 105. Okay. Typing rules. We'll look at 1, 3, and 4
 since we are not implementing constants.
@@ -214,37 +217,6 @@ the horizontal line and then from those you can conclude the things below the
 horizontal line.
 
 Let's look at the first one:
-
-  <!--
-  .rule {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-family: "Times New Roman", Cambria, serif;
-    font-size: 1.15rem;
-    margin: 1rem;
-  }
-  .inference {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .premises {
-    display: flex;
-    gap: 1.5rem;
-    padding: 0 0.4rem 0.25rem;
-    /*border-bottom: 1.5px solid currentColor;
-    */
-  }
-  .conclusion {
-    padding: 0.25rem 0.4rem 0;
-    border-top: 1.5px solid currentColor;
-  }
-  .rule-name {
-    font-variant: small-caps;
-    font-size: 0.95rem;
-  }
-  -->
 
 <style>
   .rule {
@@ -296,6 +268,9 @@ Let's look at the first one:
   <span class="rule-name">(1)</span>
 </div>
 
+In math-speak, the premise reads "if the pair (x, &sigma;) can be found in the
+context &Gamma;, then we can conclude that under &Gamma;, x has type &sigma;".
+This is an association list lookup.
 
 <div class="rule">
   <div class="inference">
