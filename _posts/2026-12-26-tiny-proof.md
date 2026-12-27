@@ -75,27 +75,37 @@ scenes, so here is a second version of the above theorem. Instead of writing
 abbreviated words and appreviated variables all the time, it now has a lambda
 term in it `(lambda (ha) (bc (ab ha)))`:
 
+TODO furthermore we took separate parameter syntax `imp_trans (ab: A -> B) (bc: B -> C) : A -> C` and turned it
+into `imp_trans: (A -> B) -> (B -> C) -> (A -> C)` without named parameters.
+This means we have to intro `intro ab` and `intro bc`
+
 ```lean
 theorem imp_trans1 (A B C : Prop): (A -> B) -> (B -> C) -> (A -> C) := by
   intro ab
   intro bc
-  exact fun ha => bc (ab ha)
+  exact fun ha : A => bc (ab ha)
 
 #print imp_trans1
 ```
+
+TODO you can also add type annotations `intro (ab : A -> B)` but Lean has type
+inference
 
 You can sort of start to see the code but not the whole picture. There are
 still `intro` doing things behind your back. So we peel back the curtain more.
 
 ```lean
 theorem imp_trans2 (A B C : Prop): (A -> B) -> (B -> C) -> (A -> C) := by
-  exact fun ab =>
-          fun bc =>
-            fun ha =>
+  exact fun ab : A -> B =>
+          fun bc : B -> C =>
+            fun ha : A =>
               bc (ab ha)
 
 #print imp_trans2
 ```
+
+TODO you don't need to annotate lambda terms but we are doing it because later
+in this post we implement a language where it's required
 
 One tactic left! Just an `exact`. And we give the `exact` this new lambda term
 `(lambda (ab) (lambda (bc) (lambda (ha) (bc (ab ha)))))`.
@@ -118,9 +128,9 @@ providing the whole function, we don't even need tactics.
 
 ```lean
 theorem imp_trans3 (A B C : Prop): (A -> B) -> (B -> C) -> (A -> C) :=
-  fun ab =>
-    fun bc =>
-      fun ha =>
+  fun ab : A -> B =>
+    fun bc : B -> C =>
+      fun ha : A =>
         bc (ab ha)
 
 #print imp_trans3
