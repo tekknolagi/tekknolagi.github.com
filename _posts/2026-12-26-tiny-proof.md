@@ -32,6 +32,20 @@ theorem imp_trans0 (A B C : Prop) (ab : A -> B) (bc : B -> C) : A -> C := by
 #print imp_trans0
 ```
 
+<img style="max-width: 600px;" src="/assets/img/lean-imp-0.png">
+
+<img style="max-width: 600px;" src="/assets/img/lean-imp-1.png">
+
+<img style="max-width: 600px;" src="/assets/img/lean-imp-2.png">
+
+<img style="max-width: 600px;" src="/assets/img/lean-imp-3.png">
+
+<img style="max-width: 600px;" src="/assets/img/lean-imp-4.png">
+
+<img style="max-width: 600px;" src="/assets/img/lean-imp-5.png">
+
+<img style="max-width: 600px;" src="/assets/img/lean-imp-6.png">
+
 You can see the `theorem` keyword---kind of like defining a function---with all
 its various parameters `A`, `B`, `C`, `ab`, and `bc`, and with its return type
 `A -> C`, and its body after the `:=`.
@@ -444,6 +458,8 @@ theorem imp_trans (A B C : Prop) : (A -> B) -> (B -> C) -> (A -> C) := by
 ```
 
 Look ma no intros in the parameters
+
+intro pushes lambda with parameter corresponding to LHS of Imp to "goal stack"
 
 ## And and or
 
