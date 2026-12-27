@@ -409,7 +409,7 @@ let () =
 ;;
 ```
 
-Very nice. But that's kind of all you can do with this little infrastructure.
+Very nice. But that's kind of all you can prove with this little infrastructure.
 Like I said, rocks.
 
 I was kind of expecting that we would be able to do some wizardry and conjure
@@ -417,10 +417,14 @@ meaning from lots of nested lambdas or something but I think we really do need
 more primitive types and expressions to do that. Primitives such as
 product/pair/conjunction/And and sum/either/disjunction/Or.
 
+Before we do that, though, let's see if we can get a feel for this "tactics"
+thing. Perhaps we can recreate something that looks like the first Lean
+snippet in our "mini STLC".
+
+## Tactics
+
 ## And and or
 
 But is our checker correct?
 
 ## Who checks the checker
-
-## Tactics
