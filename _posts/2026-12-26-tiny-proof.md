@@ -423,6 +423,18 @@ snippet in our "mini STLC".
 
 ## Tactics
 
+```lean
+theorem imp_trans (A B C : Prop) : (A -> B) -> (B -> C) -> (A -> C) := by
+  intro ab
+  intro bc
+  intro ha
+  apply bc
+  apply ab
+  exact ha
+```
+
+Look ma no intros in the parameters
+
 ## And and or
 
 But is our checker correct?
