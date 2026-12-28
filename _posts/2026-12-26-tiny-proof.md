@@ -619,18 +619,122 @@ the states for the first three intros.
     (fun body0 ->
        (fun x -> x) (Lam ("ab", Imp(a, b), body0)))
     (Lam ("bc", Imp (b, c), body1)))
-(* intro "a" *)
-([("a", a); ("bc", Imp(b, c)); ("ab", Imp(a, b))], c,
+(* intro "ha" *)
+([("ha", a); ("bc", Imp(b, c)); ("ab", Imp(a, b))], c,
   fun body2 ->
     (fun body1 ->
       (fun body0 ->
          (fun x -> x) (Lam ("ab", Imp(a, b), body0)))
       (Lam ("bc", Imp (b, c), body1)))
-    (Lam ("a", a, body2)))
+    (Lam ("ha", a, body2)))
 ```
 
 So now we have a context with `a`, `bc`, and `ab` in it; a target type of `c`;
 and a stack of OCaml functions/continuations to construct `Lam`s.
+
+We need to think about what `apply` means now. Per the docs:
+
+> The `apply` tactic applies an expression, viewed as denoting a function with
+> zero or more arguments. It unifies the conclusion with the expression in the
+> current goal [...]
+
+In our little DSL we're only allowing bare strings, which means we're treating
+the name being applied as a `Var` expression, which means we're going to look
+up what that name corresponds to in our environment.
+
+This expression is presumed to have a type `Imp` *and have a body/conclusion
+type that matches the current target type in the proof state*. That's the bit
+about unification.
+
+In our current proof, the next step is to `apply bc`. Since `bc` has type `B ->
+C` and our current target type is `C`, we match the preconditions. Nice. This
+means that we have a way of constructing `C` somehow, we just need to find
+ourselves a `B`.
+
+So we set the new current target type to `B` and push the function application
+onto the stack.
+
+```ocaml
+let apply (name : string) ((theorem_ty, status) : proof_state) : proof_state =
+  match status with
+  | Open ((ctx, target), build) ->
+      (match ctx_get ctx name with
+       | Imp (p, q) when q = target ->
+           let new_build = fun arg -> build (App (Var name, arg)) in
+           (theorem_ty, Open ((ctx, p), new_build))
+      )
+```
+
+This makes our new states:
+
+```ocaml
+(* apply "bc" *)
+([("ha", a); ("bc", Imp(b, c)); ("ab", Imp(a, b))], b,
+  fun arg0 ->
+    (fun body2 ->
+      (fun body1 ->
+        (fun body0 ->
+           (fun x -> x) (Lam ("ab", Imp(a, b), body0)))
+        (Lam ("bc", Imp (b, c), body1)))
+      (Lam ("ha", a, body2)))
+    (App (Var "bc", arg0)))
+(* apply "ab" *)
+([("ha", a); ("bc", Imp(b, c)); ("ab", Imp(a, b))], a,
+  fun arg1 ->
+    (fun arg0 ->
+      (fun body2 ->
+        (fun body1 ->
+          (fun body0 ->
+             (fun x -> x) (Lam ("ab", Imp(a, b), body0)))
+          (Lam ("bc", Imp (b, c), body1)))
+        (Lam ("ha", a, body2)))
+      (App (Var "bc", arg0)))
+    (App (Var "ab", arg1)))
+```
+
+Now, what do we do when our current goal is `a` but we don't have a lambda to
+produce `a`? Well, the good news is that we have in our context a name `"ha"`
+that has type `a`. In order to use that, we need a new tactic, named `exact`.
+Per the docs:
+
+> The `exact` command is just a variant of `apply` which signals that the
+> expression given should fill the goal exactly.
+
+We continue to not do the most general possible thing that Lean supports---we
+only support names in both `apply` and `exact`---so we'll just do it manually.
+That's fine.
+
+We once more look up the given name in the context and check that the type
+matches the target. If it does, great! That means we have a name that completes
+our proof. There's no more to construct.
+
+In that case, we (finally) call the `build` function with the passed in name
+variable, using the stack of lambdas to construct the proof expression
+inside-out.
+
+```ocaml
+let exact (name : string) ((theorem_ty, status) : proof_state) : proof_state =
+  match status with
+  | Open ((ctx, target), build) ->
+      let actual = ctx_get ctx name in
+      if actual <> target then
+        raise (Proof_error ("Type mismatch in exact: expected " ^ string_of_ty target ^ " but got " ^ string_of_ty actual));
+      (theorem_ty, Closed (build (Var name)))
+```
+
+It's a little trippy because we have left tail recursive thing going on where
+in our example we pass `Var "ha"` to the builder, which threads the `App (Var
+"ab", Var "ha")` into `arg0`, which ... all the way down to substituting
+`body0`.
+
+
+
+
+
+Now, this is a functional approximation of how Lean actually works. Instead of
+doing this nested lambda continuation passing style thing that relies on the
+host call stack to thunk in data later, Lean uses an explicit variable table
+and mutation.
 
 ## And and or
 
