@@ -748,8 +748,10 @@ doing this nested lambda continuation passing style thing that relies on the
 host call stack to thunk in data later, Lean uses an explicit variable table
 and mutation. Feel free to do that as an exercise. Use `mutable`/`ref`.
 
-## And and or
-
 But is our checker correct?
 
 ## Who checks the checker
+
+## Wrapping up
+
+### And and or
