@@ -484,9 +484,104 @@ and writes. I put mutable in quotes because we're going to do it
 functional-style, where instead each tactic gets an input state as a parameter
 and then returns a new state.
 
-The first thing we have to 
+The end goal is to be able to do this:
 
-intro pushes lambda with parameter corresponding to LHS of Imp to "goal stack"
+```ocaml
+let () =
+  let a = Prop 0 in
+  let b = Prop 1 in
+  let c = Prop 2 in
+  let _ =
+    theorem (Imp (Imp (a, b), Imp (Imp (b, c), Imp (a, c))))
+    |> intro "ab"
+    |> intro "bc"
+    |> intro "ha"
+    |> apply "bc"
+    |> apply "ab"
+    |> exact "ha"
+    |> qed
+  in
+  ()
+;;
+```
+
+Where the `|>` is a pipe, so this is successive function application. We start
+from some start state, we create a new state with every tactic, and then we
+have a `qed` function ensure that we're at the right end state---that we have
+constructed an expression with the expected type.
+
+Our proof state will consist of a couple things:
+
+* The top-level target goal. In above example, this is the proof of
+  transitivity.
+* The current status of the proof. Is it still being worked on? Or is it done?
+  * If it's done, then it contains the proof
+  * If it's not done, it contains our working
+    * Type context
+    * Target type
+    * An OCaml function---a thunk---that builds the proof so far
+
+We have this thunk thing because we are no longer building our proof
+inside-out. Instead, we're going to have to manage some kind of stack. This
+will become a little clearer as we look at tactics.
+
+```ocaml
+(* We'll get to this in a moment... *)
+type status =
+  | Open   of (ctx * ty) * (expr -> expr)
+  | Closed of expr
+
+type proof_state = ty * status
+```
+
+The first thing we'll do is figure out what our start state looks like. What
+should `theorem` return? Well, we don't have any names bound yet, so an empty
+context. We know our top-level target. We haven't proven anything. And we have
+no proof so far.
+
+```ocaml
+let theorem (target : ty) : proof_state =
+  (target, Open (([], target), Fun.id))
+```
+
+The `id` function is the "bottom" of the stack; there is nothing more to call.
+It's a kind of "return".
+
+The next thing we have to figure out is what `intro` means. We can look at
+[the
+docs](https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference/#intro)
+but I think [the
+tutorial](https://lean-lang.org/theorem_proving_in_lean4/Tactics/#basic-tactic)
+phrases it better:
+
+> As the `apply` tactic is a command for constructing function applications
+> interactively, the `intro` tactic is a command for constructing function
+> abstractions interactively (i.e., terms of the form `fun x => e`).
+
+So: `intro name` makes new `fun`/`Lam`. It looks at the current goal, which must
+be an implication (say, `P -> Q`), and creates an lambda with a parameter named
+`name` with type `P`. Then it *modifies the proof state*: since we now have a
+function that takes a `P`, we need to ensure that the return type of the lambda
+is `Q`.
+
+In steps:
+
+1. Unpack the implication `p -> q` into `p` and `q`
+1. Bind `name : p` in a new context
+1. Push the partially constructed `Lam` onto the stack as a continuation; we
+   don't have a body yet.
+1. Return a new proof state with the top-level theorem, the new context (we're
+   going inside the lambda body with `name` now visible), the new goal of `q`,
+   and the new proof stack/continuation
+
+```ocaml
+let intro (name : string) ((theorem_ty, status) : proof_state) : proof_state =
+  match status with
+  | Open ((ctx, Imp (p, q)), build) ->
+      let new_ctx = ctx_bind ctx name p in
+      let new_build = fun body -> build (Lam (name, p, body)) in
+      (theorem_ty, Open ((new_ctx, q), new_build))
+```
 
 ## And and or
 
