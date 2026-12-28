@@ -357,8 +357,9 @@ Onto the next rule. This one, number 3, is for typing lambda expressions.
 </div>
 
 It reads "if we know using a context &Gamma; with the pair (x, &sigma;) added
-to it that an expression e has type &tau;, then a lambda with that typed x to
-that expression e has type &sigma;&rarr;&tau;".
+to it that an expression e has type &tau;, then `(lambda (x : σ) e)`
+has type &sigma;&rarr;&tau;". Sort of defining the type of the lambda
+expression from the inside-out.
 
 It's a mouthful but it's saying that we need to bind the parameter name to the
 given parameter type and use that to evaluate the lambda body's type. Then we
