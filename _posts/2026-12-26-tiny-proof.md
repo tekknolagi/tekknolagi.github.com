@@ -34,8 +34,6 @@ theorem imp_trans0 (A B C : Prop) (A -> B) (B -> C) : A -> C := by
 #print imp_trans0
 ```
 
-TODO maybe instead use no-param style (intro ab intro bc)
-
 <div class="slides">
   <img src="/assets/img/lean-imp-0.png">
   <img src="/assets/img/lean-imp-1.png" hidden>
@@ -466,12 +464,6 @@ snippet in our "mini STLC".
 
 ## Tactics
 
-Instead of building a `fun`/lambda in one go like we did in both Lean and
-OCaml, the idea is to have some "mutable" proof state that each tactic reads
-and writes. I put mutable in quotes because we're going to do it
-functional-style, where instead each tactic gets an input state as a parameter
-and then returns a new state.
-
 Here's the Lean proof from the start of the article again, as a refresher.
 We're going to try and build something like it in OCaml as an embedded
 domain-specific language (DSL).
@@ -486,7 +478,13 @@ theorem imp_trans0 (A B C : Prop) : (A -> B) -> (B -> C) -> (A -> C) := by
   exact ha
 ```
 
-Look ma no intros in the parameters
+Instead of building a `fun`/lambda in one go like we did in both Lean and
+OCaml, the idea is to have some "mutable" proof state that each tactic reads
+and writes. I put mutable in quotes because we're going to do it
+functional-style, where instead each tactic gets an input state as a parameter
+and then returns a new state.
+
+The first thing we have to 
 
 intro pushes lambda with parameter corresponding to LHS of Imp to "goal stack"
 
