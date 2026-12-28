@@ -528,7 +528,7 @@ will become a little clearer as we look at tactics.
 ```ocaml
 (* We'll get to this in a moment... *)
 type status =
-  | Open   of (ctx * ty) * (expr -> expr)
+  | Open   of (ctx * ty) * (expr -> status)
   | Closed of expr
 
 type proof_state = ty * status
@@ -541,10 +541,10 @@ no proof so far.
 
 ```ocaml
 let theorem (target : ty) : proof_state =
-  (target, Open (([], target), Fun.id))
+  (target, Open (([], target), fun proof -> Closed proof))
 ```
 
-The `id` function is the "bottom" of the stack; there is nothing more to call.
+The "id" function is the "bottom" of the stack; there is nothing more to call.
 It's a kind of "return".
 
 The next thing we have to figure out is what `intro` means. We can look at
@@ -719,7 +719,7 @@ let exact (name : string) ((theorem_ty, status) : proof_state) : proof_state =
       let actual = ctx_get ctx name in
       if actual <> target then
         raise (Proof_error ("Type mismatch in exact: expected " ^ string_of_ty target ^ " but got " ^ string_of_ty actual));
-      (theorem_ty, Closed (build (Var name)))
+      (theorem_ty, build (Var name))
 ```
 
 It's a little trippy because we have left tail recursive thing going on where
@@ -727,14 +727,26 @@ in our example we pass `Var "ha"` to the builder, which threads the `App (Var
 "ab", Var "ha")` into `arg0`, which ... all the way down to substituting
 `body0`.
 
+Now there is one last step, which is to verify our final built proof. This
+means calling our trusted type inference fucntion on the tactic-constructed
+proof and checking it against the top-level goal. If they have the same time,
+we have a valid proof!
 
-
-
+```ocaml
+let qed ((theorem_ty, status) : proof_state) : expr =
+  match status with
+  | Closed proof ->
+      let actual = infer [] proof in
+      if actual <> theorem_ty then
+        raise (Proof_error ("Expected proof of " ^ string_of_ty theorem_ty ^ " but got " ^ string_of_ty actual));
+      print_endline ("Proved " ^ string_of_ty theorem_ty ^ ".");
+      proof
+```
 
 Now, this is a functional approximation of how Lean actually works. Instead of
 doing this nested lambda continuation passing style thing that relies on the
 host call stack to thunk in data later, Lean uses an explicit variable table
-and mutation.
+and mutation. Feel free to do that as an exercise. Use `mutable`/`ref`.
 
 ## And and or
 
