@@ -23,7 +23,9 @@ example : A -> C := by
 -->
 
 ```lean
-theorem imp_trans0 (A B C : Prop) (ab : A -> B) (bc : B -> C) : A -> C := by
+theorem imp_trans0 (A B C : Prop) (A -> B) (B -> C) : A -> C := by
+  intro ab
+  intro bc
   intro ha
   apply bc
   apply ab
@@ -464,8 +466,18 @@ snippet in our "mini STLC".
 
 ## Tactics
 
+Instead of building a `fun`/lambda in one go like we did in both Lean and
+OCaml, the idea is to have some "mutable" proof state that each tactic reads
+and writes. I put mutable in quotes because we're going to do it
+functional-style, where instead each tactic gets an input state as a parameter
+and then returns a new state.
+
+Here's the Lean proof from the start of the article again, as a refresher.
+We're going to try and build something like it in OCaml as an embedded
+domain-specific language (DSL).
+
 ```lean
-theorem imp_trans (A B C : Prop) : (A -> B) -> (B -> C) -> (A -> C) := by
+theorem imp_trans0 (A B C : Prop) : (A -> B) -> (B -> C) -> (A -> C) := by
   intro ab
   intro bc
   intro ha
