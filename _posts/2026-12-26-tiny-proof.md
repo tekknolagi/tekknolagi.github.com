@@ -32,6 +32,8 @@ theorem imp_trans0 (A B C : Prop) (ab : A -> B) (bc : B -> C) : A -> C := by
 #print imp_trans0
 ```
 
+TODO maybe instead use no-param style (intro ab intro bc)
+
 <div class="slides">
   <img src="/assets/img/lean-imp-0.png">
   <img src="/assets/img/lean-imp-1.png" hidden>
