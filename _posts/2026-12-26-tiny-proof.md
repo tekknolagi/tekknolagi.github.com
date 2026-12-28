@@ -63,9 +63,9 @@ function slide(el, delta) {
 }
 </script>
 
-You can see the `theorem` keyword---kind of like defining a function---with all
-its various parameters `A`, `B`, `C`, `ab`, and `bc`, and with its return type
-`A -> C`, and its body after the `:=`.
+You can see the `theorem` keyword---kind of like defining a function---with its
+unnamed lambda parameters `A -> B` and `B -> C` and with its return type `A ->
+C`, and its body after the `:=`.
 
 I imagine most people are not writing Lean interactively these days, but it's a
 cool experience. You start off with your theorem and there's an interactive
