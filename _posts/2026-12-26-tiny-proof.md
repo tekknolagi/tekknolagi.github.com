@@ -32,19 +32,34 @@ theorem imp_trans0 (A B C : Prop) (ab : A -> B) (bc : B -> C) : A -> C := by
 #print imp_trans0
 ```
 
-<img style="max-width: 600px;" src="/assets/img/lean-imp-0.png">
+<div class="slides">
+  <img src="/assets/img/lean-imp-0.png">
+  <img src="/assets/img/lean-imp-1.png" hidden>
+  <img src="/assets/img/lean-imp-2.png" hidden>
+  <img src="/assets/img/lean-imp-3.png" hidden>
+  <img src="/assets/img/lean-imp-4.png" hidden>
+  <img src="/assets/img/lean-imp-5.png" hidden>
+  <img src="/assets/img/lean-imp-6.png" hidden>
+  <div>
+    <button type="button" onclick="slide(this, -1)">&larr;</button>
+    <button type="button" onclick="slide(this, 1)">&rarr;</button>
+  </div>
+</div>
 
-<img style="max-width: 600px;" src="/assets/img/lean-imp-1.png">
+<style>
+.slides img { max-width: 100%; }
+</style>
 
-<img style="max-width: 600px;" src="/assets/img/lean-imp-2.png">
-
-<img style="max-width: 600px;" src="/assets/img/lean-imp-3.png">
-
-<img style="max-width: 600px;" src="/assets/img/lean-imp-4.png">
-
-<img style="max-width: 600px;" src="/assets/img/lean-imp-5.png">
-
-<img style="max-width: 600px;" src="/assets/img/lean-imp-6.png">
+<script>
+function slide(el, delta) {
+ const root = el.closest(".slides");
+ const imgs = root.querySelectorAll("img");
+ let i = [...imgs].findIndex(img => !img.hidden);
+ imgs[i].hidden = true;
+ i = Math.max(0, Math.min(imgs.length - 1, i + delta));
+ imgs[i].hidden = false;
+}
+</script>
 
 You can see the `theorem` keyword---kind of like defining a function---with all
 its various parameters `A`, `B`, `C`, `ab`, and `bc`, and with its return type
