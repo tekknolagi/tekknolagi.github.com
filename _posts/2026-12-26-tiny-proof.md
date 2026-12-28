@@ -583,6 +583,55 @@ let intro (name : string) ((theorem_ty, status) : proof_state) : proof_state =
       (theorem_ty, Open ((new_ctx, q), new_build))
 ```
 
+There are some unhandled cases (what if we call `intro` with a finished proof?
+error. what if we call `intro` on a non-`Imp`? you guessed it, also error) but
+otherwise that's really it. We can leave the error cases unhandled and have
+OCaml raise `Match_failed` for us or we can make a nice `Proof_error` exception
+and handle it more nicely. Your call.
+
+```ocaml
+exception Proof_error of string
+
+let intro (name : string) ((theorem_ty, status) : proof_state) : proof_state =
+  match status with
+  | Closed _ -> raise (Proof_error "No open goals left")
+  | Open ((ctx, Imp (p, q)), build) ->
+      let new_ctx = ctx_bind ctx name p in
+      let new_build = fun body -> build (Lam (name, p, body)) in
+      (theorem_ty, Open ((new_ctx, q), new_build))
+  | Open ((_, target), _) ->
+      raise (Proof_error ("intro requires implication, got " ^ string_of_ty target))
+```
+
+This is great. Now we can get halfway through the proof! I'll manually sketch
+the states for the first three intros.
+
+```ocaml
+(* (ctx, target, thunk) *)
+([], (Imp (Imp (a, b), Imp (Imp (b, c), Imp (a, c)))), fun x -> x *)
+(* intro "ab" *)
+([("ab", Imp(a, b))], Imp (Imp (b, c), Imp (a, c)),
+ fun body0 ->
+    (fun x -> x) (Lam ("ab", Imp(a, b), body0))) *)
+(* intro "bc" *)
+([("bc", Imp(b, c)); ("ab", Imp(a, b))], Imp (a, c),
+  fun body1 ->
+    (fun body0 ->
+       (fun x -> x) (Lam ("ab", Imp(a, b), body0)))
+    (Lam ("bc", Imp (b, c), body1)))
+(* intro "a" *)
+([("a", a); ("bc", Imp(b, c)); ("ab", Imp(a, b))], c,
+  fun body2 ->
+    (fun body1 ->
+      (fun body0 ->
+         (fun x -> x) (Lam ("ab", Imp(a, b), body0)))
+      (Lam ("bc", Imp (b, c), body1)))
+    (Lam ("a", a, body2)))
+```
+
+So now we have a context with `a`, `bc`, and `ab` in it; a target type of `c`;
+and a stack of OCaml functions/continuations to construct `Lam`s.
+
 ## And and or
 
 But is our checker correct?
