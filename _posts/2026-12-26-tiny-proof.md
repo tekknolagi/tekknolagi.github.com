@@ -426,7 +426,7 @@ let rec infer (ctx : ctx) (e : expr) : ty =
         body_ty
 ```
 
-And that is, perhaps somwhat confusingly, it. We have built a proof checker.
+And that is, perhaps somewhat confusingly, it. We have built a proof checker.
 Let's check some proofs.
 
 ## Check yourself
