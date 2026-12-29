@@ -23,7 +23,7 @@ example : A -> C := by
 -->
 
 ```lean
-theorem imp_trans0 (A B C : Prop) (A -> B) (B -> C) : A -> C := by
+theorem imp_trans0 (A B C : Prop): (A -> B) -> (B -> C) -> (A -> C) := by
   intro ab
   intro bc
   intro ha
@@ -73,7 +73,7 @@ session, almost gdb-like, with all your various local variables, commands, and
 so on. You can poke and prod at logic like it's memory locations.
 
 Try it out with the above theorem on [Lean
-playground](https://live.lean-lang.org/#codez=C4Cwpg9gTmC2AEBLWAHA%2BsKBDAdgZwAZ4AKAQXgCF4BheALngAUoIUBKErAI3vnIFoAfJQ7EuAY15UhNDgwHDadALzwuATwBQ8eHmhR1QA).
+playground](https://live.lean-lang.org/#codez=C4Cwpg9gTmC2AEBLWAHA%2BsKBDAdgZwAZ4AKAQXgCF4BheALngAUoIUBKek8gWgD5KOfElSHVB%2FMvFEc6AXngAjAJ4AoePDzQoSoA).
 You will see the theorem signature but with a body of `sorry`. The website will
 download Lean to run in your browser. When it loads, start poking at it. Try
 deleting the `sorry` and manually typing out the body above, line by line,
