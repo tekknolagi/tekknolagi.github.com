@@ -303,33 +303,42 @@ li.task-list-item input[type="checkbox"] {
   margin: 0;
 }
 
-/* Blockquotes & Pull quotes */
+/* Blockquotes & Pull quotes (from Quip's official HTML export CSS) */
 blockquote {
   position: relative;
   margin: 1em 0;
-  padding: 2px 0 2px 18px;
-  border-left: 4px solid var(--quip-text-primary);
+  padding-left: 10px;
+  border-left: 4px solid #a6a6a6;
+  font-style: italic;
   color: var(--quip-text-primary);
+}
+
+blockquote a {
+  text-decoration: underline;
 }
 
 blockquote > :last-child {
   margin-bottom: 0;
 }
 
-blockquote.pull-quote {
+blockquote.pull-quote,
+q {
+  display: block;
   border-left: 0;
   padding: 0 5%;
-  margin: 1.6em 0;
+  margin: 1.2em 0;
   font-family: var(--doc-theme-font-family);
-  font-size: calc(var(--doc-theme-font-size) * 2);
-  line-height: calc(var(--doc-theme-font-size) * 3.0875);
-  color: var(--quip-text-secondary);
+  font-size: 24px;
+  line-height: 40px;
+  color: #a6a6a6;
   text-align: center;
   font-style: italic;
+  quotes: none;
 }
 
-blockquote.pull-quote a {
-  color: var(--quip-text-secondary);
+blockquote.pull-quote a,
+q a {
+  color: #a6a6a6;
   text-decoration: underline;
 }
 
@@ -416,11 +425,12 @@ div.highlighter-rouge {
 .highlight .m, .highlight .mb, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .il, .highlight .mo, .highlight .mx { color: #8f3f71; }
 .highlight .ss { color: #076678; }
 
-/* Horizontal rules */
+/* Horizontal rules (Quip's centered 70px rule) */
 hr {
   border: 0;
-  border-top: 1px solid var(--quip-border);
-  margin: 2em 0;
+  border-top: 1px solid #c7cbd1;
+  width: 70px;
+  margin: 24px auto;
 }
 
 /* Images, SVGs, and Figures */
@@ -441,23 +451,43 @@ figcaption {
   color: var(--quip-text-secondary);
 }
 
-/* Tables */
+/* Tables (from Quip's official HTML export CSS) */
 table {
-  border-collapse: collapse;
+  border-spacing: 0;
+  border-collapse: separate;
+  border: solid 1px #bbb;
   width: 100%;
   margin: 1.2em 0;
   font-size: 0.94em;
 }
 
 th, td {
-  border: 1px solid var(--quip-border);
-  padding: 6px 10px;
-  text-align: left;
+  padding: 5px 8px;
+  min-width: 1.5em;
+  word-wrap: break-word;
 }
 
 th {
-  background-color: var(--quip-code-bg);
-  font-weight: 600;
+  border-bottom: 1px solid #c7cbd1;
+  background: #f2f2f2;
+  font-weight: bold;
+  vertical-align: bottom;
+  color: #3a4449;
+  text-align: center;
+}
+
+td {
+  border-left: 1px solid #c7cbd1;
+  border-top: 1px solid #c7cbd1;
+  vertical-align: top;
+}
+
+td:first-child {
+  border-left: hidden;
+}
+
+tbody tr:first-child td {
+  border-top: hidden;
 }
 
 /* Footnotes */
@@ -479,6 +509,8 @@ footer {
 }
 
 footer hr {
+  width: 100%;
+  border-top: 1px solid var(--quip-border);
   margin: 0 0 18px;
 }
 
