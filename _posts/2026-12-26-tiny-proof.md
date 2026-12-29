@@ -532,6 +532,9 @@ from some start state, we create a new state with every tactic, and then we
 have a `qed` function ensure that we're at the right end state---that we have
 constructed an expression with the expected type.
 
+We need to model all of this new interactive stuff atop our existing STLC
+machinery. We need a way to model the current state of the proof.
+
 Our proof state will consist of a couple things:
 
 * The top-level target goal. In above example, this is the proof of
