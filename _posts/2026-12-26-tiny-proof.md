@@ -749,7 +749,8 @@ let exact (name : string) ((theorem_ty, status) : proof_state) : proof_state =
 It's a little trippy because we have left tail recursive thing going on where
 in our example we pass `Var "ha"` to the builder, which threads the `App (Var
 "ab", Var "ha")` into `arg0`, which ... all the way down to substituting
-`body0`.
+`body0`. If you don't like this recursive stuff you can also have it build a
+list of thunks that you then `List.fold_left` over to build the final proof.
 
 Now there is one last step, which is to verify our final built proof. This
 means calling our trusted type inference fucntion on the tactic-constructed
