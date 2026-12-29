@@ -338,6 +338,51 @@ pre code {
   line-height: inherit;
 }
 
+/* Rouge syntax highlighting (Gruvbox light tokens on Quip's code background) */
+.highlight,
+.highlight .w {
+  color: #282828;
+  background-color: var(--quip-code-bg);
+}
+.highlight pre {
+  margin: 0;
+}
+div.highlighter-rouge {
+  margin: 1em 0;
+}
+.highlight .err {
+  color: #9d0006;
+  font-weight: bold;
+}
+.highlight .c, .highlight .ch, .highlight .cd, .highlight .cm, .highlight .cpf, .highlight .c1, .highlight .cs {
+  color: #928374;
+  font-style: italic;
+}
+.highlight .cp { color: #427b58; }
+.highlight .nt { color: #9d0006; }
+.highlight .o, .highlight .ow, .highlight .p, .highlight .pi { color: #282828; }
+.highlight .gi { color: #79740e; }
+.highlight .gd { color: #9d0006; }
+.highlight .gh { color: #79740e; font-weight: bold; }
+.highlight .ge { font-style: italic; }
+.highlight .ges { font-weight: bold; font-style: italic; }
+.highlight .gs { font-weight: bold; }
+.highlight .k, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kv { color: #9d0006; }
+.highlight .kc { color: #8f3f71; }
+.highlight .kt { color: #b57614; }
+.highlight .kd { color: #af3a03; }
+.highlight .s, .highlight .sb, .highlight .sc, .highlight .dl, .highlight .sd, .highlight .s2, .highlight .sh, .highlight .sx, .highlight .s1, .highlight .si, .highlight .sr {
+  color: #79740e;
+  font-style: italic;
+}
+.highlight .sa { color: #9d0006; }
+.highlight .se { color: #af3a03; }
+.highlight .nn, .highlight .nc { color: #427b58; }
+.highlight .no { color: #8f3f71; }
+.highlight .na { color: #79740e; }
+.highlight .m, .highlight .mb, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .il, .highlight .mo, .highlight .mx { color: #8f3f71; }
+.highlight .ss { color: #076678; }
+
 /* Horizontal rules */
 hr {
   border: 0;
