@@ -127,7 +127,7 @@ things straight for yourself but Lean has type inference.
 
 From `imp_trans1`, you can sort of start to see the code but perhaps not the
 whole picture. There are still `intro` doing things behind your back. So we
-peel back the curtain more.
+peel back the curtain more. Here I am adding types to the lambda parameters:
 
 ```lean
 theorem imp_trans2 (A B C : Prop): (A -> B) -> (B -> C) -> (A -> C) := by
@@ -139,14 +139,16 @@ theorem imp_trans2 (A B C : Prop): (A -> B) -> (B -> C) -> (A -> C) := by
 #print imp_trans2
 ```
 
-TODO you don't need to annotate lambda terms but we are doing it because later
-in this post we implement a language where it's required
+As a reminder, you don't need to annotate lambda terms with types. We are
+doing it because later in this post we implement a language where it's
+required.
 
 One tactic left! Just an `exact`. And we give the `exact` this new lambda term
 `(lambda (ab) (lambda (bc) (lambda (ha) (bc (ab ha)))))`.
 
-You can start to see a correspondence between the program and its type. Working
-outside in for the lambda parameters and then inside out for the applications,
+From `imp_trans2` you can really start to see a correspondence between the
+program and its type. Working outside in for the lambda parameters and then
+inside out for the applications,
 
 * `ab : A -> B`
 * `bc : B -> C`
