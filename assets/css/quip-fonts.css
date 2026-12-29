@@ -1,0 +1,41 @@
+@font-face{font-family:"Atlas Grotesk Web";src:url("/assets/fonts/quip/E1NmbRWOw7mDZNqWNC_NWg.woff") format("woff");font-weight:700;font-style:normal}
+@font-face{font-family:"Atlas Grotesk Web";src:url("/assets/fonts/quip/qiKe-l5EXkEX2jwTtxNY9g.woff") format("woff");font-weight:700;font-style:italic}
+@font-face{font-family:"Lyon Text Web";src:url("/assets/fonts/quip/vId72fn-9iGSuMht8a9TUw.woff") format("woff");font-weight:400;font-style:normal}
+@font-face{font-family:"Lyon Text Web";src:url("/assets/fonts/quip/TzPrChEBcpFAECOA_MZB5A.woff") format("woff");font-weight:400;font-style:italic}
+@font-face{font-family:"Lyon Text Web";src:url("/assets/fonts/quip/Gz8WbrESsVjH1s0r46UKww.woff") format("woff");font-weight:700;font-style:normal}
+@font-face{font-family:"Lyon Text Web";src:url("/assets/fonts/quip/tbl9tiCkmGTv2gxom5mzYw.woff") format("woff");font-weight:700;font-style:italic}
+@font-face{font-family:"Neue Haas Grotesk Text Web";src:url("/assets/fonts/quip/U8ifEwmfAeK0IynaIW7fGQ.woff") format("woff");font-style:normal;font-weight:400}
+@font-face{font-family:"Neue Haas Grotesk Text Web";src:url("/assets/fonts/quip/QsSlvRu1dw5kjXGxd9jjyA.woff") format("woff");font-style:italic;font-weight:400}
+@font-face{font-family:"Neue Haas Grotesk Text Web";src:url("/assets/fonts/quip/61i0MC2VIKuGpkixQ9tIEg.woff") format("woff");font-style:normal;font-weight:700}
+@font-face{font-family:"Neue Haas Grotesk Text Web";src:url("/assets/fonts/quip/-MItysm6RbIbBWSXkjPVpg.woff") format("woff");font-style:italic;font-weight:700}
+@font-face{font-family:"Neue Haas Grotesk Display Web";src:url("/assets/fonts/quip/tWF13zibnNbgvP6uh95c0w.woff") format("woff");font-style:normal;font-weight:700}
+@font-face{font-family:"Neue Haas Grotesk Display Web";src:url("/assets/fonts/quip/ctNG-h6R9zWBocXuBTwyUQ.woff") format("woff");font-style:italic;font-weight:700}
+@font-face{font-family:"Publico Text Web";src:url("/assets/fonts/quip/7UVuk03A_PnBB9E4cu2K3g.woff") format("woff");font-weight:400;font-style:normal}
+@font-face{font-family:"Publico Text Web";src:url("/assets/fonts/quip/ZGgdtoTrxtn4pwlbvc-ugw.woff") format("woff");font-weight:400;font-style:italic}
+@font-face{font-family:"Publico Text Web";src:url("/assets/fonts/quip/wIb8uLsRVF85_YtkqMWe5w.woff") format("woff");font-weight:700;font-style:normal}
+@font-face{font-family:"Publico Text Web";src:url("/assets/fonts/quip/q0k86m0jl0pSdnAd2B_KjQ.woff") format("woff");font-weight:700;font-style:italic}
+@font-face{font-family:"Publico Headline Web";src:url("/assets/fonts/quip/5U9dCoMsoLnFlel_LtxL0w.woff") format("woff");font-weight:500;font-style:normal}
+@font-face{font-family:"Publico Headline Web";src:url("/assets/fonts/quip/W9wmyq3T8b2v6pFJpUt77g.woff") format("woff");font-weight:500;font-style:italic}
+@font-face{font-family:"Duplicate Sans Web";src:url("/assets/fonts/quip/CfJkmqdD6AKZdYLADGL-zA.woff") format("woff");font-weight:400;font-style:normal}
+@font-face{font-family:"Duplicate Sans Web";src:url("/assets/fonts/quip/z8Qz4BWM5UajEShJuU3EMw.woff") format("woff");font-weight:400;font-style:italic}
+@font-face{font-family:"Duplicate Sans Web";src:url("/assets/fonts/quip/seMshsiF6wiNKFjDNWfU1w.woff") format("woff");font-weight:700;font-style:normal}
+@font-face{font-family:"Duplicate Sans Web";src:url("/assets/fonts/quip/qMchx8AFRm9OI9KUaDIndQ.woff") format("woff");font-weight:700;font-style:italic}
+@font-face{font-family:"Courier Prime Web";src:url("/assets/fonts/quip/tHopSh9a2h6dNXE6-442Yw.woff") format("woff");font-weight:400;font-style:normal}
+@font-face{font-family:"Courier Prime Web";src:url("/assets/fonts/quip/hy03qgfg3bGUnj4e2lX2JA.woff") format("woff");font-weight:400;font-style:italic}
+@font-face{font-family:"Courier Prime Web";src:url("/assets/fonts/quip/P3Zd2uWquGyPu8TE-u-IQA.woff") format("woff");font-weight:700;font-style:normal}
+@font-face{font-family:"Courier Prime Web";src:url("/assets/fonts/quip/rfj7aF8auLy_NCSNVuyYHw.woff") format("woff");font-weight:700;font-style:italic}
+@font-face{font-family:"Source Code Pro";src:url("/assets/fonts/quip/YY_Izh131Sc3TFROqIjDHA.woff") format("woff");font-weight:400;font-style:normal}
+@font-face{font-family:"Source Code Pro";src:url("/assets/fonts/quip/lFYJOAtZEFydRKHNYUBiYg.woff") format("woff");font-weight:700;font-style:normal}
+@font-face{font-family:"Salesforce Sans Web";src:url("/assets/fonts/quip/bUhJm4jNaACHzlWecDrTlw.woff") format("woff");font-weight:400;font-style:normal}
+@font-face{font-family:"Salesforce Sans Web";src:url("/assets/fonts/quip/zALp6eSlk30B79kzmldhzQ.woff") format("woff");font-weight:400;font-style:italic}
+@font-face{font-family:"Salesforce Sans Web";src:url("/assets/fonts/quip/W1Q7yld0UVsI3KmKjRQLmA.woff") format("woff");font-weight:700;font-style:normal}
+@font-face{font-family:"Salesforce Sans Web";src:url("/assets/fonts/quip/uRKG1Nc7R_Apnz0OsoWU6Q.woff") format("woff");font-weight:700;font-style:italic}
+@font-face{font-family:"GT Walsheim Web";src:url("/assets/fonts/quip/2RHH0dmz20B_E7LCh7b58w.woff2") format("woff2");font-weight:400;font-style:normal}
+@font-face{font-family:"GT Walsheim Web";src:url("/assets/fonts/quip/cTYs03BWc890-_n_77ZCCA.woff2") format("woff2");font-weight:600;font-style:normal}
+@font-face{font-family:"GT Walsheim Web";src:url("/assets/fonts/quip/wxIqBkXTNw9F5h9KyfeNkw.woff2") format("woff2");font-weight:700;font-style:normal}
+@font-face{font-family:"Quip Glyphs";font-weight:400;font-style:normal;src:url("/assets/fonts/quip/ZzUpotm15lcYOpZfW-jbIw.woff") format("woff")}
+@font-face{font-family:"Avenir Web";src:url("/assets/fonts/quip/AjNVT2yDus731eTF5b84Rg.woff") format("woff");font-weight:400;font-style:normal}
+@font-face{font-family:"Avenir Web";src:url("/assets/fonts/quip/vkwYvfC4DhflQBAT7B_ETQ.woff") format("woff");font-weight:400;font-style:italic}
+@font-face{font-family:"Avenir Web";src:url("/assets/fonts/quip/r-G5OGVupd83ILRskNKztA.woff") format("woff");font-weight:500;font-style:normal}
+@font-face{font-family:"Avenir Web";src:url("/assets/fonts/quip/WQBwfITxLezPjrdAzLxZ7w.woff") format("woff");font-weight:500;font-style:italic}
+@font-face{font-family:"Avenir Web";src:url("/assets/fonts/quip/57Zpx1S2r2GXXxnrPU3-vg.woff2") format("woff2");font-weight:700;font-style:normal}
