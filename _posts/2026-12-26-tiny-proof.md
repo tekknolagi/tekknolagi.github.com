@@ -213,6 +213,8 @@ expr ::= x | (lambda (x : ty) expr) | (expr expr)
 This means an expression is either a variable name, or a lambda with a
 type-annotated parameter, or a function application.
 
+Let's implement these types.
+
 I tried to model this in both Ruby and Python first but found that I really
 missed my OCaml ADTs and the brevity with which I could encode types and
 pattern matching. Feel free to translate along if you like.
