@@ -845,6 +845,10 @@ interactive front-end like the Lean website.
 
 Check out [the code](https://gist.github.com/tekknolagi/b6295b1a761e2a18bd64c1427e346e52).
 
+### Thank you
+
+Thank you to Chris Gregory for copious notes on drafts of this blog post.
+
 ### Assorted links
 
 https://en.wikipedia.org/wiki/Lambda_cube
