@@ -551,7 +551,6 @@ inside-out. Instead, we're going to have to manage some kind of stack. This
 will become a little clearer as we look at tactics.
 
 ```ocaml
-(* We'll get to this in a moment... *)
 type status =
   | Open   of (ctx * ty) * (expr -> status)
   | Closed of expr
