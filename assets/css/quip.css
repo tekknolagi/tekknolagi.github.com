@@ -1,0 +1,428 @@
+/*
+ * Quip Global Stylesheet for bernsteinbear.com
+ * Extracted from Quip's desktop-2x.css (document typography + minimal UI palette).
+ *
+ * Works both as:
+ *   1) A full drop-in replacement for /assets/css/main.css (with .navbar & footer)
+ *   2) A standalone note export stylesheet via `_layouts/quip_note.html`
+ *
+ * Optional theme classes on <body>:
+ *   .quip-theme-modern     (Neue Haas Grotesk - default)
+ *   .quip-theme-atlas      (Lyon Text / Atlas Grotesk)
+ *   .quip-theme-byline     (Publico Text / Publico Headline)
+ *   .quip-theme-marseilles (Duplicate Sans)
+ *   .quip-theme-manuscript (Courier Prime)
+ *   .quip-theme-lightning  (Salesforce Sans)
+ *   .quip-theme-arial      (Arial)
+ */
+
+:root {
+  /* Quip palette */
+  --quip-bg: #ffffff;
+  --quip-text-primary: #333333;
+  --quip-text-secondary: #808080;
+  --quip-text-disabled: #b3b3b3;
+  --quip-ui-primary: #5c6470;
+  --quip-ui-secondary: #8d95a1;
+  --quip-action: #3d87f5;
+  --quip-border: #e3e5e8;
+  --quip-light-border: #f2f2f2;
+  --quip-code-bg: #f9fafa;
+  --quip-code-bar: #dadada;
+  --quip-inline-code-bg: #f1f2f4;
+  --quip-hover-bg: #f1f2f4;
+  --quip-selection-bg: #e7f0fe;
+
+  /* Default theme: Modern */
+  --doc-theme-font-family: "Neue Haas Grotesk Text Web", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --doc-theme-header-font-family: "Neue Haas Grotesk Display Web", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --doc-theme-ui-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --doc-theme-code-font-family: "Source Code Pro", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --doc-theme-font-size: 16px;
+  --doc-theme-line-height: 1.55;
+  --doc-theme-header-weight: 700;
+}
+
+/* Quip document themes */
+.quip-theme-atlas {
+  --doc-theme-font-family: "Lyon Text Web", Georgia, Baskerville, serif;
+  --doc-theme-header-font-family: "Atlas Grotesk Web", Helvetica, Arial, sans-serif;
+  --doc-theme-font-size: 17px;
+  --doc-theme-line-height: 1.55;
+}
+
+.quip-theme-modern {
+  --doc-theme-font-family: "Neue Haas Grotesk Text Web", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+  --doc-theme-header-font-family: "Neue Haas Grotesk Display Web", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+  --doc-theme-font-size: 16px;
+  --doc-theme-line-height: 1.52;
+  font-variant-ligatures: no-common-ligatures;
+}
+
+.quip-theme-byline {
+  --doc-theme-font-family: "Publico Text Web", Georgia, Baskerville, serif;
+  --doc-theme-header-font-family: "Publico Headline Web", Georgia, Baskerville, serif;
+  --doc-theme-font-size: 16px;
+  --doc-theme-line-height: 1.55;
+}
+
+.quip-theme-marseilles {
+  --doc-theme-font-family: "Duplicate Sans Web", Helvetica, Arial, sans-serif;
+  --doc-theme-header-font-family: "Duplicate Sans Web", Helvetica, Arial, sans-serif;
+  --doc-theme-font-size: 17px;
+  --doc-theme-line-height: 1.45;
+}
+
+.quip-theme-manuscript {
+  --doc-theme-font-family: "Courier Prime Web", "Courier New", Courier, monospace;
+  --doc-theme-header-font-family: "Courier Prime Web", "Courier New", Courier, monospace;
+  --doc-theme-font-size: 16px;
+  --doc-theme-line-height: 1.5;
+}
+
+.quip-theme-lightning {
+  --doc-theme-font-family: "Salesforce Sans Web", Helvetica, Arial, sans-serif;
+  --doc-theme-header-font-family: "Salesforce Sans Web", Helvetica, Arial, sans-serif;
+  --doc-theme-font-size: 15px;
+  --doc-theme-line-height: 1.5;
+}
+
+.quip-theme-arial {
+  --doc-theme-font-family: Arial, Calibri, sans-serif;
+  --doc-theme-header-font-family: Arial, Calibri, sans-serif;
+  --doc-theme-font-size: 16px;
+  --doc-theme-line-height: 1.5;
+}
+
+/* Base document canvas */
+html {
+  background-color: var(--quip-bg);
+  color: var(--quip-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--quip-bg);
+  color: var(--quip-text-primary);
+  font-family: var(--doc-theme-font-family);
+  font-size: var(--doc-theme-font-size);
+  line-height: var(--doc-theme-line-height);
+}
+
+::selection {
+  background-color: var(--quip-selection-bg);
+}
+
+/* Page column (blog posts & standalone note exports) */
+.pagecontents,
+body.quip-standalone > .quip-doc {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 36px 28px 88px;
+}
+
+body.quip-standalone > .quip-doc {
+  padding-top: 56px;
+}
+
+/* Minimal Quip-styled navbar */
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  padding: 0 0 14px;
+  margin: 0 0 36px;
+  border-bottom: 1px solid var(--quip-border);
+  font-family: var(--doc-theme-ui-font-family);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+.navbar .xsltspace {
+  display: none;
+}
+
+.navbar a {
+  color: var(--quip-ui-primary);
+  text-decoration: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.navbar a:hover {
+  background-color: var(--quip-hover-bg);
+  color: var(--quip-text-primary);
+  text-decoration: none;
+}
+
+/* Post header & metadata */
+.post-title {
+  margin: 0 0 8px;
+}
+
+.post-inline-date,
+.post-co-authors {
+  color: var(--quip-text-secondary);
+  font-size: 0.9em;
+  margin-bottom: 6px;
+}
+
+.container {
+  margin-top: 24px;
+}
+
+/* Headings (Quip multipliers: H1 2.375x, H2 1.5x, H3 1.18x) */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--doc-theme-header-font-family);
+  font-weight: var(--doc-theme-header-weight);
+  color: var(--quip-text-primary);
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  font-feature-settings: "kern";
+  line-height: 1.3;
+  margin-bottom: 0.5em;
+}
+
+h1 {
+  font-size: calc(var(--doc-theme-font-size) * 2.375);
+  margin-top: 0;
+}
+
+h2 {
+  font-size: calc(var(--doc-theme-font-size) * 1.5);
+  margin-top: 1.8em;
+}
+
+h3 {
+  font-size: calc(var(--doc-theme-font-size) * 1.18);
+  margin-top: 1.4em;
+}
+
+h4, h5, h6 {
+  font-size: var(--doc-theme-font-size);
+  margin-top: 1.2em;
+}
+
+/* Paragraphs & inline formatting */
+p {
+  margin: 0 0 0.9em;
+}
+
+a {
+  color: var(--quip-action);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+strong, b {
+  font-weight: 700;
+}
+
+del, s {
+  color: var(--quip-text-secondary);
+}
+
+/* Lists & GFM checklists */
+ul, ol {
+  margin: 0 0 0.9em;
+  padding-left: 1.6em;
+}
+
+li {
+  margin: 0.25em 0;
+}
+
+li > p {
+  margin-bottom: 0.4em;
+}
+
+ul {
+  list-style-type: disc;
+}
+
+ul ul {
+  list-style-type: circle;
+}
+
+ul ul ul {
+  list-style-type: square;
+}
+
+ul.task-list {
+  list-style-type: none;
+  padding-left: 0.2em;
+}
+
+li.task-list-item {
+  position: relative;
+  padding-left: 1.5em;
+}
+
+li.task-list-item input[type="checkbox"] {
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+  margin: 0;
+}
+
+/* Blockquotes & Pull quotes */
+blockquote {
+  position: relative;
+  margin: 1em 0;
+  padding: 2px 0 2px 18px;
+  border-left: 4px solid var(--quip-text-primary);
+  color: var(--quip-text-primary);
+}
+
+blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+blockquote.pull-quote {
+  border-left: 0;
+  padding: 12px 24px;
+  margin: 1.6em 0;
+  font-size: calc(var(--doc-theme-font-size) * 1.75);
+  line-height: 1.35;
+  color: var(--quip-text-secondary);
+}
+
+blockquote.pull-quote a {
+  color: var(--quip-text-secondary);
+  text-decoration: underline;
+}
+
+/* Inline code & Code blocks */
+code {
+  font-family: var(--doc-theme-code-font-family);
+  font-size: 0.88em;
+  background-color: var(--quip-inline-code-bg);
+  padding: 0.12em 0.35em;
+  border-radius: 3px;
+}
+
+pre {
+  position: relative;
+  margin: 1em 0;
+  padding: 10px 16px 10px 26px;
+  background-color: var(--quip-code-bg);
+  overflow-x: auto;
+  border-radius: 3px;
+  font-family: var(--doc-theme-code-font-family);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+pre::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 6px;
+  bottom: 6px;
+  border-left: 1px solid var(--quip-code-bar);
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* Horizontal rules */
+hr {
+  border: 0;
+  border-top: 1px solid var(--quip-border);
+  margin: 2em 0;
+}
+
+/* Images, SVGs, and Figures */
+img, svg, object {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+figure {
+  margin: 1.5em 0;
+  text-align: center;
+}
+
+figcaption {
+  margin-top: 8px;
+  font-size: 0.88em;
+  color: var(--quip-text-secondary);
+}
+
+/* Tables */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.2em 0;
+  font-size: 0.94em;
+}
+
+th, td {
+  border: 1px solid var(--quip-border);
+  padding: 6px 10px;
+  text-align: left;
+}
+
+th {
+  background-color: var(--quip-code-bg);
+  font-weight: 600;
+}
+
+/* Footnotes */
+.footnotes {
+  margin-top: 2.5em;
+  padding-top: 1em;
+  border-top: 1px solid var(--quip-border);
+  font-size: 0.9em;
+  color: var(--quip-text-secondary);
+}
+
+/* Quiet Quip-styled footer */
+footer {
+  margin-top: 48px;
+  font-family: var(--doc-theme-ui-font-family);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--quip-ui-secondary);
+}
+
+footer hr {
+  margin: 0 0 18px;
+}
+
+footer a {
+  color: var(--quip-ui-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--quip-border);
+  text-underline-offset: 2px;
+}
+
+footer a:hover {
+  color: var(--quip-action);
+  text-decoration-color: var(--quip-action);
+}
+
+@media (max-width: 600px) {
+  .pagecontents,
+  body.quip-standalone > .quip-doc {
+    padding: 20px 16px 56px;
+  }
+
+  .navbar {
+    margin-bottom: 24px;
+  }
+}

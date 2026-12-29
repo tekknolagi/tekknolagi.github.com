@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ page.title }}</title>
+    <link rel="stylesheet" type="text/css" href="/assets/css/quip.css" />
+  </head>
+  <body class="quip-standalone quip-theme-{{ page.theme | default: 'modern' }}">
+    <main class="quip-doc">
+      {% if page.title %}
+      <h1 class="post-title">{{ page.title }}</h1>
+      {% endif %}
+      {% if page.date and page.show_date %}
+      <div class="post-inline-date"><i>{{ page.date | date: '%B %-d, %Y' }}</i></div>
+      {% endif %}
+      {{ content }}
+    </main>
+  </body>
+</html>
