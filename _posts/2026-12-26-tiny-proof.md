@@ -773,6 +773,8 @@ doing this nested lambda continuation passing style thing that relies on the
 host call stack to thunk in data later, Lean uses an explicit variable table
 and mutation. Feel free to do that as an exercise. Use `mutable`/`ref`.
 
+One more thing is still bothering me, though. We have managed to replicate one
+very small part of Lean. It seems to work the same as Lean for this use case.
 But is our checker correct?
 
 ## Who checks the checker
