@@ -862,3 +862,5 @@ https://augustss.blogspot.com/2007/10/simpler-easier-in-recent-paper-simply.html
 https://www.cs.princeton.edu/~appel/papers/flit.pdf
 
 https://github.com/Paper-Proof/paperproof
+
+https://blog.lambdaclass.com/the-hitchhikers-guide-to-reading-lean-4-theorems/
