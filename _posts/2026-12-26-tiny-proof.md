@@ -840,6 +840,9 @@ Perhaps next time we will add some more interesting features (like and/or,
 mentioned above) to our proof checker. Or we will expand our tactics engine to
 use metavariables. Or something else entirely!
 
+It could be fun to re-implement this in JS so we have a nice graphical
+interactive front-end like the Lean website.
+
 Check out [the code](https://gist.github.com/tekknolagi/b6295b1a761e2a18bd64c1427e346e52).
 
 ### Assorted links
