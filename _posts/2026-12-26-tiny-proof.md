@@ -105,6 +105,8 @@ TODO LCF
 
 https://github.com/theoremprover-museum/LCF77
 
+https://github.com/kohlhase/CambridgeLCF
+
 I didn't like writing `apply` without understanding what it did behind the
 scenes, so here is a second version of the above theorem. Instead of writing
 abbreviated words and appreviated variables all the time, it now has a lambda
