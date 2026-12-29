@@ -381,6 +381,8 @@ let rec infer (ctx : ctx) (e : expr) : ty =
     Imp(ty, infer (ctx_bind ctx param ty) body)
 ```
 
+Now onto the last rule. This is about typing function application.
+
 <div class="rule">
   <div class="inference">
     <div class="premises">
@@ -394,6 +396,19 @@ let rec infer (ctx : ctx) (e : expr) : ty =
   </div>
   <span class="rule-name">(4)</span>
 </div>
+
+On the top, we have two premises and we need them both to hold if we want to
+conclude the thing on the bottom:
+
+1. If e1 has type &sigma;&rarr;&tau;
+2. and e2 has type &sigma;
+
+then we can conclude that the type of e1 applied to e2---`(e1 e2)`---is &tau;.
+
+The kind of subtle implicit thing in these kinds of rules is that because we
+are using the same name &sigma; to talk about both (part of) e1's type and also
+e2's type, that part *must match*. We have to check that the type of e2 is the
+same as the the parameter type of e1.
 
 ```ocaml
 let rec infer (ctx : ctx) (e : expr) : ty =
@@ -410,8 +425,6 @@ let rec infer (ctx : ctx) (e : expr) : ty =
       else
         body_ty
 ```
-
-TODO explain
 
 And that is, perhaps somwhat confusingly, it. We have built a proof checker.
 Let's check some proofs.
