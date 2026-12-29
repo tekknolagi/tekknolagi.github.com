@@ -798,16 +798,40 @@ Bummer. There are ways around it---otherwise how would something like Lean
 exist?---the point I am trying to make is that adding a little feature
 inadvertently could turn your system into a logical house of cards.
 
-**Third,**
+**Third,** what if tactics break your proof checker? Isn't that a huge problem?
+I'm going to claim no, at least not in a way that matters.
+
+Assuming that the core bit of your checker is intact---that your type system is
+fine and your implementation of it is correct---then the tactics can only
+generate code (proofs). They are not going to change how the proofs are
+accepted or rejected by your existing system. This is why people treat them as
+external to the trusted core.
+
+Now, they could be *annoying*, like having subtle bugs that invisibly generate
+different programs than you were expecting. But as long as you have your
+theorem, they won't affect the checker's ability to verify the generated thing
+against that theorem.
+
+## Wrapping up
+
+This has been fun. For me at least. I learned a lot. I hope you did too.
+
+Perhaps next time we will add some more interesting features (like and/or,
+mentioned above) to our proof checker. Or we will expand our tactics engine to
+use metavariables. Or something else entirely!
+
+Check out [the code](https://gist.github.com/tekknolagi/b6295b1a761e2a18bd64c1427e346e52).
+
+### Assorted links
 
 https://en.wikipedia.org/wiki/Lambda_cube
 
 https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/
+
 https://github.com/andrejbauer/minilcf
+
 https://augustss.blogspot.com/2007/10/simpler-easier-in-recent-paper-simply.html
+
 https://www.cs.princeton.edu/~appel/papers/flit.pdf
+
 https://github.com/Paper-Proof/paperproof
-
-## Wrapping up
-
-### And and or
