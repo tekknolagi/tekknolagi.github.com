@@ -787,6 +787,15 @@ system, anyway; there's not much we can do with our current tiny STLC.
 
 **Second,**
 
+https://tobyjordan.com/blog/typed-lambda-calculus-curry-howard
+
+> Something broke when we added fix. fix (\x: τ. x)) has type τ for any τ you
+> choose. Hand the identity function to fix and you get a term of whatever type
+> you like. Under Curry-Howard, that means a proof of any proposition -
+> including false ones and contradictions.
+
+https://en.wikipedia.org/wiki/Lambda_cube
+
 ## Wrapping up
 
 ### And and or
