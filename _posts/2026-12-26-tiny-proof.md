@@ -785,13 +785,20 @@ This motivates comparing our checker to other implementations of the same
 logic, or property based tests, or fuzzing, or something like that. A bigger
 system, anyway; there's not much we can do with our current tiny STLC.
 
-**Second,**
-
-No recursion https://academicweb.nd.edu/~dchiang/teaching/pl/2025/stlc.html
+**Second,** it can be difficult to tell when you break the theory itself.
+Innocent-seeming features such as recursion, which are everpresent in
+functional language land, can break your theory. For example, David Chiang says
+in his [PL class notes](https://academicweb.nd.edu/~dchiang/teaching/pl/2025/stlc.html):
 
 > No fixed-point combinator can be defined in the simply-typed lambda calculus
 > (because the fixed-point combinator could be used to write a non-halting
 > term, and that would contradict normalization).
+
+Bummer. There are ways around it---otherwise how would something like Lean
+exist?---the point I am trying to make is that adding a little feature
+inadvertently could turn your system into a logical house of cards.
+
+**Third,**
 
 https://en.wikipedia.org/wiki/Lambda_cube
 
