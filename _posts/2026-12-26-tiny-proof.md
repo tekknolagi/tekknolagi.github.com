@@ -177,7 +177,7 @@ But I said I was not sure about my footing with this whole theorem proving
 thing. Partially because I don't know much about math and stuff but also
 partially because I don't have a good model of how the thing works internally.
 
-One surefire way for me too do that is to reimplement (part of) Lean. I started
+One surefire way for me to do that is to reimplement (part of) Lean. I started
 reading about the math behind Lean but my eyes glazed over a bit when I was
 trying to read about the calculus of constructions, `BVar`, weak-head normal
 form, `MVarId`, blah blah. It was too much and too fast.
