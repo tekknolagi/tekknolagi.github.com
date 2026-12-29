@@ -1,512 +1,405 @@
 @import url("/assets/css/quip-fonts.css");
 
 /*
- * Copyright 2014 Quip
+ * Quip Global Stylesheet for bernsteinbear.com
+ * Extracted from Quip's desktop-2x.css (document typography + minimal UI palette).
  *
- * Licensed under the Apache License, Version 2.0 (the "License"); you may
- * not use this file except in compliance with the License. You may obtain
- * a copy of the License at
+ * Works both as:
+ *   1) A full drop-in replacement for /assets/css/main.css (with .navbar & footer)
+ *   2) A standalone note export stylesheet via `_layouts/quip_note.html`
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
- * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
- * License for the specific language governing permissions and limitations
- * under the License.
+ * Optional theme classes on <body>:
+ *   .quip-theme-modern     (Neue Haas Grotesk - default)
+ *   .quip-theme-atlas      (Lyon Text / Atlas Grotesk)
+ *   .quip-theme-byline     (Publico Text / Publico Headline)
+ *   .quip-theme-marseilles (Duplicate Sans)
+ *   .quip-theme-manuscript (Courier Prime)
+ *   .quip-theme-lightning  (Salesforce Sans)
+ *   .quip-theme-arial      (Arial)
  */
 
-body {
-    font-size: 15px;
-    color: #333;
-    background: white;
-    padding: 60px 95px;
-    max-width: 900px;
-    margin: 0 auto;
-    text-rendering: optimizeLegibility;
-    font-feature-settings: "kern";
-    font-kerning: normal;
-    -moz-font-feature-settings: "kern";
-    -webkit-font-feature-settings: "kern";
+:root {
+  /* Quip palette */
+  --quip-bg: #ffffff;
+  --quip-text-primary: #333333;
+  --quip-text-secondary: #808080;
+  --quip-text-disabled: #b3b3b3;
+  --quip-ui-primary: #5c6470;
+  --quip-ui-secondary: #8d95a1;
+  --quip-action: #3d87f5;
+  --quip-border: #e3e5e8;
+  --quip-light-border: #f2f2f2;
+  --quip-code-bg: #f9fafa;
+  --quip-code-bar: #dadada;
+  --quip-inline-code-bg: #f1f2f4;
+  --quip-hover-bg: #f1f2f4;
+  --quip-selection-bg: #e7f0fe;
+
+  /* Default theme: Modern */
+  --doc-theme-font-family: "Neue Haas Grotesk Text Web", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --doc-theme-header-font-family: "Neue Haas Grotesk Display Web", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --doc-theme-ui-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --doc-theme-code-font-family: "Source Code Pro", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --doc-theme-font-size: 16px;
+  --doc-theme-line-height: 1.55;
+  --doc-theme-header-weight: 700;
 }
 
-/* Headings */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-th {
-    font-family: var(--doc-theme-header-font-family, Roboto, sans-serif);
-    font-weight: 700;
-    margin: 0;
-    margin-top: 1.25em;
-    margin-bottom: 0.75em;
-}
-
-h1 {
-    font-size: 35px;
-    line-height: 42px;
-}
-
-h1:first-child {
-    margin-top: 0;
-}
-
-h2 {
-    font-size: 22px;
-    line-height: 22px;
-}
-
-h3 {
-    font-size: 18px;
-    line-height: 16px;
-}
-
-h4,
-h5,
-h6 {
-    font-size: 15px;
-    line-height: 14px;
-}
-h5 {
-    font-style: italic;
-}
-
-h6 {
-    font-weight: unset;
-    text-decoration: underline;
-}
-
-.capitalize-h3 h3 {
-    text-transform: uppercase;
-}
-
-/* Body text */
-body,
-p,
-ul,
-ol,
-td {
-    font-family: var(--doc-theme-font-family, "Crimson Text", serif);
-    font-size: 16px;
-    line-height: 20px;
-}
-
-blockquote,
-q {
-    display: block;
-    margin: 1em 0;
-    font-style: italic;
-}
-
-blockquote a,
-q a {
-    text-decoration: underline;
-}
-
-blockquote {
-    padding-left: 10px;
-    border-left: 4px solid #a6a6a6;
-}
-
-q,
-blockquote.pull-quote {
-    color: #a6a6a6;
-    line-height: 40px;
-    font-size: 24px;
-    text-align: center;
-    quotes: none;
-    border-left: 0;
-    padding-left: 0;
-}
-
-q a,
-blockquote.pull-quote a {
-    color: #a6a6a6;
-}
-
-code,
-pre {
-    font-family: Consolas, "Liberation Mono", Menlo, "Courier Prime Web",
-        Courier, monospace;
-    background: #f2f2f2;
-}
-
-code {
-    padding: 1px;
-    margin: 0 -1px;
-    border-radius: 3px;
-}
-
-pre {
-    display: block;
-    line-height: 20px;
-    text-shadow: 0 1px white;
-    padding: 5px 5px 5px 30px;
-    white-space: pre;
-    overflow-x: auto;
-    position: relative;
-    margin: 1em 0;
-}
-
-pre:before {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 15px;
-    border-left: solid 1px #dadada;
-}
-
-/* Text Alignment */
-.line {
-    margin-top: 0;
-    margin-bottom: 0;
-}
-
-.align-center {
-    text-align: center;
-}
-
-.align-right {
-    text-align: end;
-}
-
-/* Lists */
-div[data-section-style="5"],
-div[data-section-style="6"],
-div[data-section-style="7"] {
-    margin: 12px 0;
-}
-
-ul {
-    padding: 0 0 0 40px;
-}
-
-ul li {
-    margin-bottom: 0.4em;
-}
-
-/* Bulleted list */
-div[data-section-style="5"] ul {
-    list-style-type: disc;
-}
-div[data-section-style="5"] ul ul {
-    list-style-type: circle;
-}
-div[data-section-style="5"] ul ul ul {
-    list-style-type: square;
-}
-div[data-section-style="5"] ul ul ul ul {
-    list-style-type: disc;
-}
-div[data-section-style="5"] ul ul ul ul ul {
-    list-style-type: circle;
-}
-div[data-section-style="5"] ul ul ul ul ul ul {
-    list-style-type: square;
-}
-
-/* Numbered list */
-div[data-section-style="6"] ul {
-    list-style-type: decimal;
-}
-div[data-section-style="6"] ul ul {
-    list-style-type: lower-alpha;
-}
-div[data-section-style="6"] ul ul ul {
-    list-style-type: lower-roman;
-}
-div[data-section-style="6"] ul ul ul ul {
-    list-style-type: decimal;
-}
-div[data-section-style="6"] ul ul ul ul ul {
-    list-style-type: lower-alpha;
-}
-div[data-section-style="6"] ul ul ul ul ul ul {
-    list-style-type: lower-roman;
-}
-
-/* Checklist */
-div[data-section-style="7"] ul,
-ul.task-list {
-    list-style-type: none;
-}
-
-div[data-section-style="7"] ul li:before {
-    content: "\2610";
-    position: absolute;
-    display: inline;
-    margin-right: 1.2em;
-    margin-left: -1.2em;
-}
-
-div[data-section-style="7"] ul li.checked {
-    text-decoration: line-through;
-}
-
-div[data-section-style="7"] ul li.checked:before {
-    content: "\2611";
-    text-decoration: none;
-}
-
-/* Tables */
-div[data-section-style="8"] {
-    margin: 12px 0;
-}
-
-table {
-    border-spacing: 0;
-    border-collapse: separate;
-    border: solid 1px #bbb;
-    table-layout: fixed;
-    position: relative;
-}
-
-table th,
-table td {
-    padding: 2px 2px 0;
-    min-width: 1.5em;
-    word-wrap: break-word;
-}
-
-table th {
-    border-bottom: 1px solid #c7cbd1;
-    background: #f2f2f2;
-    font-weight: bold;
-    vertical-align: bottom;
-    color: #3a4449;
-    text-align: center;
-}
-
-table td {
-    padding-top: 0;
-    border-left: 1px solid #c7cbd1;
-    border-top: 1px solid #c7cbd1;
-    vertical-align: top;
-}
-
-table td.bold {
-    font-weight: bold;
-}
-
-table td.italic {
-    font-style: italic;
-}
-
-table td.underline {
-    text-decoration: underline;
-}
-
-table td.strikethrough {
-    text-decoration: line-through;
-}
-
-table td.underline.strikethrough {
-    text-decoration: underline line-through;
-}
-
-table td:first-child {
-    border-left: hidden;
-}
-
-table tr:first-child td {
-    border-top: hidden;
-}
-
-/* Images */
-div[data-section-style="11"] {
-    margin-top: 20px;
-    margin-bottom: 20px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-div[data-section-style="11"][data-section-float="0"] {
-    clear: both;
-    text-align: center;
-}
-
-div[data-section-style="11"][data-section-float="1"] {
-    float: left;
-    clear: left;
-    margin-right: 20px;
-}
-
-div[data-section-style="11"][data-section-float="2"] {
-    float: right;
-    clear: right;
-    margin-left: 20px;
-}
-
-div[data-section-style="11"] img,
-img,
-svg,
-object {
-    max-width: 100%;
-    height: auto;
-}
-
-div[data-section-style="11"] img {
-    display: block;
-    margin: auto;
-}
-
-div[data-section-style="11"].show-border {
-    outline: 1px solid rgba(0, 0, 0, 0.12);
-    box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.05);
-}
-
-hr {
-    width: 70px;
-    margin: 20px auto;
-}
-
-/*
- * Blog additions (themes, navbar/footer, Quip mention chips, Rouge highlighting)
- */
-
-:root,
+/* Quip document themes */
 .quip-theme-atlas {
-    --doc-theme-font-family: "Lyon Text Web", Georgia, Baskerville, serif;
-    --doc-theme-header-font-family: "Atlas Grotesk Web", Helvetica, Arial, sans-serif;
+  --doc-theme-font-family: "Lyon Text Web", Georgia, Baskerville, serif;
+  --doc-theme-header-font-family: "Atlas Grotesk Web", Helvetica, Arial, sans-serif;
+  --doc-theme-font-size: 17px;
+  --doc-theme-line-height: 1.55;
 }
 
 .quip-theme-modern {
-    --doc-theme-font-family: "Neue Haas Grotesk Text Web", Helvetica, Arial, sans-serif;
-    --doc-theme-header-font-family: "Neue Haas Grotesk Display Web", Helvetica, Arial, sans-serif;
+  --doc-theme-font-family: "Neue Haas Grotesk Text Web", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+  --doc-theme-header-font-family: "Neue Haas Grotesk Display Web", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+  --doc-theme-font-size: 16px;
+  --doc-theme-line-height: 1.52;
+  font-variant-ligatures: no-common-ligatures;
 }
 
 .quip-theme-byline {
-    --doc-theme-font-family: "Publico Text Web", Georgia, Baskerville, serif;
-    --doc-theme-header-font-family: "Publico Headline Web", Georgia, Baskerville, serif;
+  --doc-theme-font-family: "Publico Text Web", Georgia, Baskerville, serif;
+  --doc-theme-header-font-family: "Publico Headline Web", Georgia, Baskerville, serif;
+  --doc-theme-font-size: 16px;
+  --doc-theme-line-height: 1.55;
 }
 
 .quip-theme-marseilles {
-    --doc-theme-font-family: "Duplicate Sans Web", Helvetica, Arial, sans-serif;
-    --doc-theme-header-font-family: "Duplicate Sans Web", Helvetica, Arial, sans-serif;
+  --doc-theme-font-family: "Duplicate Sans Web", Helvetica, Arial, sans-serif;
+  --doc-theme-header-font-family: "Duplicate Sans Web", Helvetica, Arial, sans-serif;
+  --doc-theme-font-size: 17px;
+  --doc-theme-line-height: 1.45;
 }
 
 .quip-theme-manuscript {
-    --doc-theme-font-family: "Courier Prime Web", Courier, monospace;
-    --doc-theme-header-font-family: "Courier Prime Web", Courier, monospace;
+  --doc-theme-font-family: "Courier Prime Web", "Courier New", Courier, monospace;
+  --doc-theme-header-font-family: "Courier Prime Web", "Courier New", Courier, monospace;
+  --doc-theme-font-size: 16px;
+  --doc-theme-line-height: 1.5;
 }
 
 .quip-theme-lightning {
-    --doc-theme-font-family: "Salesforce Sans Web", Helvetica, Arial, sans-serif;
-    --doc-theme-header-font-family: "Salesforce Sans Web", Helvetica, Arial, sans-serif;
+  --doc-theme-font-family: "Salesforce Sans Web", Helvetica, Arial, sans-serif;
+  --doc-theme-header-font-family: "Salesforce Sans Web", Helvetica, Arial, sans-serif;
+  --doc-theme-font-size: 15px;
+  --doc-theme-line-height: 1.5;
 }
 
 .quip-theme-arial {
-    --doc-theme-font-family: Arial, Calibri, sans-serif;
-    --doc-theme-header-font-family: Arial, Calibri, sans-serif;
+  --doc-theme-font-family: Arial, Calibri, sans-serif;
+  --doc-theme-header-font-family: Arial, Calibri, sans-serif;
+  --doc-theme-font-size: 16px;
+  --doc-theme-line-height: 1.5;
 }
 
-a {
-    color: #3d87f5;
-    text-decoration: none;
+/* Base document canvas */
+html {
+  background-color: var(--quip-bg);
+  color: var(--quip-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-a:hover {
-    text-decoration: underline;
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--quip-bg);
+  color: var(--quip-text-primary);
+  font-family: var(--doc-theme-font-family);
+  font-size: var(--doc-theme-font-size);
+  line-height: var(--doc-theme-line-height);
 }
 
-/* Quip inline document mention chips for internal site links */
-.container a[href^="/"]:not(:has(img)):not(:has(svg)):not(:has(object)),
-main.quip-doc a[href^="/"]:not(:has(img)):not(:has(svg)):not(:has(object)) {
-    display: inline;
-    padding: 1px 3px 1px 2px;
-    border-radius: 2px;
-    color: #3d87f5;
-    text-decoration: none;
+::selection {
+  background-color: var(--quip-selection-bg);
 }
 
-.container a[href^="/"]:not(:has(img)):not(:has(svg)):not(:has(object))::before,
-main.quip-doc a[href^="/"]:not(:has(img)):not(:has(svg)):not(:has(object))::before {
-    content: "\e902";
-    font-family: "Quip Glyphs";
-    font-style: normal;
-    font-weight: normal;
-    display: inline-block;
-    margin-right: 0.25em;
-    text-decoration: none;
+/* Page column (blog posts & standalone note exports) */
+.pagecontents,
+body.quip-standalone > .quip-doc {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 36px 28px 88px;
 }
 
-.container a[href^="/"]:not(:has(img)):not(:has(svg)):not(:has(object)):hover,
-main.quip-doc a[href^="/"]:not(:has(img)):not(:has(svg)):not(:has(object)):hover {
-    background-color: #e7f0fe;
-    text-decoration: underline;
+body.quip-standalone > .quip-doc {
+  padding-top: 56px;
 }
 
-/* Minimal navbar & footer */
+/* Minimal Quip-styled navbar */
 .navbar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 6px;
-    padding-bottom: 12px;
-    margin-bottom: 32px;
-    border-bottom: 1px solid #e3e5e8;
-    font-family: var(--doc-theme-header-font-family, sans-serif);
-    font-size: 13.5px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  padding: 0 0 14px;
+  margin: 0 0 36px;
+  border-bottom: 1px solid var(--quip-border);
+  font-family: var(--doc-theme-ui-font-family);
+  font-size: 13.5px;
+  line-height: 1.4;
 }
 
 .navbar .xsltspace {
-    display: none;
+  display: none;
 }
 
 .navbar a {
-    color: #5c6470;
-    padding: 3px 7px;
-    border-radius: 4px;
+  color: var(--quip-ui-primary);
+  text-decoration: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background-color 0.12s ease, color 0.12s ease;
 }
 
 .navbar a:hover {
-    background: #f1f2f4;
-    color: #333;
-    text-decoration: none;
+  background-color: var(--quip-hover-bg);
+  color: var(--quip-text-primary);
+  text-decoration: none;
+}
+
+/* Post header & metadata */
+.post-title {
+  margin: 0 0 8px;
 }
 
 .post-inline-date,
 .post-co-authors {
-    color: #808080;
-    font-size: 14px;
-    margin-bottom: 6px;
+  color: var(--quip-text-secondary);
+  font-size: 0.9em;
+  margin-bottom: 6px;
 }
 
-figure {
-    margin: 20px 0;
-    text-align: center;
+.container {
+  margin-top: 24px;
 }
 
-figcaption {
-    margin-top: 6px;
-    font-size: 14px;
-    color: #808080;
+/* Headings (Quip multipliers: H1 2.375x, H2 1.5x, H3 1.18x) */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--doc-theme-header-font-family);
+  font-weight: var(--doc-theme-header-weight);
+  color: var(--quip-text-primary);
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  font-feature-settings: "kern";
+  line-height: 1.3;
+  margin-bottom: 0.5em;
 }
 
-footer {
-    margin-top: 40px;
-    font-family: var(--doc-theme-header-font-family, sans-serif);
-    font-size: 13px;
-    color: #8d95a1;
+h1 {
+  font-size: calc(var(--doc-theme-font-size) * 2.375);
+  margin-top: 0;
 }
 
-footer hr {
-    width: 100%;
-    border: 0;
-    border-top: 1px solid #e3e5e8;
-    margin: 0 0 16px;
+h2 {
+  font-size: calc(var(--doc-theme-font-size) * 1.5);
+  margin-top: 1.8em;
 }
 
-/* Rouge syntax highlighting */
+h3 {
+  font-size: calc(var(--doc-theme-font-size) * 1.18);
+  margin-top: 1.4em;
+}
+
+h4, h5, h6 {
+  font-size: var(--doc-theme-font-size);
+  margin-top: 1.2em;
+}
+
+/* Paragraphs & inline formatting */
+p {
+  margin: 0 0 0.9em;
+}
+
+a {
+  color: var(--quip-action);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Quip inline document mentions (control.c7 style) for internal site links */
+.container a[href^="/"]:not(:has(img)):not(:has(svg)):not(:has(object)),
+main.quip-doc a[href^="/"]:not(:has(img)):not(:has(svg)):not(:has(object)) {
+  display: inline;
+  padding: 1px 3px 1px 2px;
+  border-radius: 2px;
+  color: var(--quip-action);
+  text-decoration: none;
+  transition: background-color 0.12s ease;
+}
+
+.container a[href^="/"]:not(:has(img)):not(:has(svg)):not(:has(object))::before,
+main.quip-doc a[href^="/"]:not(:has(img)):not(:has(svg)):not(:has(object))::before {
+  content: "\e902";
+  font-family: "Quip Glyphs";
+  font-style: normal;
+  font-weight: normal;
+  display: inline-block;
+  margin-right: 0.25em;
+  text-decoration: none;
+}
+
+.container a[href^="/"]:not(:has(img)):not(:has(svg)):not(:has(object)):hover,
+main.quip-doc a[href^="/"]:not(:has(img)):not(:has(svg)):not(:has(object)):hover {
+  background-color: var(--quip-selection-bg);
+  text-decoration: underline;
+}
+
+strong, b {
+  font-weight: 700;
+}
+
+del, s {
+  color: var(--quip-text-secondary);
+}
+
+/* Lists & GFM checklists */
+ul, ol {
+  margin: 0 0 0.9em;
+  padding-left: 1.6em;
+}
+
+li {
+  margin: 0.25em 0;
+}
+
+li > p {
+  margin-bottom: 0.4em;
+}
+
+ul {
+  list-style-type: disc;
+}
+
+ul ul {
+  list-style-type: circle;
+}
+
+ul ul ul {
+  list-style-type: square;
+}
+
+ul.task-list {
+  list-style-type: none;
+  padding-left: 0.2em;
+}
+
+li.task-list-item {
+  position: relative;
+  padding-left: 1.5em;
+}
+
+li.task-list-item input[type="checkbox"] {
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+  margin: 0;
+}
+
+/* Blockquotes & Pull quotes (from Quip's official HTML export CSS) */
+blockquote {
+  position: relative;
+  margin: 1em 0;
+  padding-left: 10px;
+  border-left: 4px solid #a6a6a6;
+  font-style: italic;
+  color: var(--quip-text-primary);
+}
+
+blockquote a {
+  text-decoration: underline;
+}
+
+blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+blockquote.pull-quote,
+q {
+  display: block;
+  border-left: 0;
+  padding: 0 5%;
+  margin: 1.2em 0;
+  font-family: var(--doc-theme-font-family);
+  font-size: 24px;
+  line-height: 40px;
+  color: #a6a6a6;
+  text-align: center;
+  font-style: italic;
+  quotes: none;
+}
+
+blockquote.pull-quote a,
+q a {
+  color: #a6a6a6;
+  text-decoration: underline;
+}
+
+/* Inline code & Code blocks */
+code {
+  font-family: var(--doc-theme-code-font-family);
+  font-size: 0.88em;
+  background-color: var(--quip-inline-code-bg);
+  padding: 0.12em 0.35em;
+  border-radius: 3px;
+}
+
+pre {
+  position: relative;
+  margin: 1em 0;
+  padding: 10px 16px 10px 26px;
+  background-color: var(--quip-code-bg);
+  overflow-x: auto;
+  border-radius: 3px;
+  font-family: var(--doc-theme-code-font-family);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+pre::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 6px;
+  bottom: 6px;
+  border-left: 1px solid var(--quip-code-bar);
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* Rouge syntax highlighting (Gruvbox light tokens on Quip's code background) */
 .highlight,
-.highlight .w { color: #282828; background-color: #f2f2f2; }
-.highlight pre { margin: 0; }
-div.highlighter-rouge { margin: 1em 0; }
-.highlight .err { color: #9d0006; font-weight: bold; }
-.highlight .c, .highlight .ch, .highlight .cd, .highlight .cm, .highlight .cpf, .highlight .c1, .highlight .cs { color: #928374; font-style: italic; }
+.highlight .w {
+  color: #282828;
+  background-color: var(--quip-code-bg);
+}
+.highlight pre {
+  margin: 0;
+}
+div.highlighter-rouge {
+  margin: 1em 0;
+}
+.highlight .err {
+  color: #9d0006;
+  font-weight: bold;
+}
+.highlight .c, .highlight .ch, .highlight .cd, .highlight .cm, .highlight .cpf, .highlight .c1, .highlight .cs {
+  color: #928374;
+  font-style: italic;
+}
 .highlight .cp { color: #427b58; }
 .highlight .nt { color: #9d0006; }
 .highlight .o, .highlight .ow, .highlight .p, .highlight .pi { color: #282828; }
@@ -520,7 +413,10 @@ div.highlighter-rouge { margin: 1em 0; }
 .highlight .kc { color: #8f3f71; }
 .highlight .kt { color: #b57614; }
 .highlight .kd { color: #af3a03; }
-.highlight .s, .highlight .sb, .highlight .sc, .highlight .dl, .highlight .sd, .highlight .s2, .highlight .sh, .highlight .sx, .highlight .s1, .highlight .si, .highlight .sr { color: #79740e; font-style: italic; }
+.highlight .s, .highlight .sb, .highlight .sc, .highlight .dl, .highlight .sd, .highlight .s2, .highlight .sh, .highlight .sx, .highlight .s1, .highlight .si, .highlight .sr {
+  color: #79740e;
+  font-style: italic;
+}
 .highlight .sa { color: #9d0006; }
 .highlight .se { color: #af3a03; }
 .highlight .nn, .highlight .nc { color: #427b58; }
@@ -529,8 +425,114 @@ div.highlighter-rouge { margin: 1em 0; }
 .highlight .m, .highlight .mb, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .il, .highlight .mo, .highlight .mx { color: #8f3f71; }
 .highlight .ss { color: #076678; }
 
+/* Horizontal rules (Quip's centered 70px rule) */
+hr {
+  border: 0;
+  border-top: 1px solid #c7cbd1;
+  width: 70px;
+  margin: 24px auto;
+}
+
+/* Images, SVGs, and Figures */
+img, svg, object {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+figure {
+  margin: 1.5em 0;
+  text-align: center;
+}
+
+figcaption {
+  margin-top: 8px;
+  font-size: 0.88em;
+  color: var(--quip-text-secondary);
+}
+
+/* Tables (from Quip's official HTML export CSS) */
+table {
+  border-spacing: 0;
+  border-collapse: separate;
+  border: solid 1px #bbb;
+  width: 100%;
+  margin: 1.2em 0;
+  font-size: 0.94em;
+}
+
+th, td {
+  padding: 5px 8px;
+  min-width: 1.5em;
+  word-wrap: break-word;
+}
+
+th {
+  border-bottom: 1px solid #c7cbd1;
+  background: #f2f2f2;
+  font-weight: bold;
+  vertical-align: bottom;
+  color: #3a4449;
+  text-align: center;
+}
+
+td {
+  border-left: 1px solid #c7cbd1;
+  border-top: 1px solid #c7cbd1;
+  vertical-align: top;
+}
+
+td:first-child {
+  border-left: hidden;
+}
+
+tbody tr:first-child td {
+  border-top: hidden;
+}
+
+/* Footnotes */
+.footnotes {
+  margin-top: 2.5em;
+  padding-top: 1em;
+  border-top: 1px solid var(--quip-border);
+  font-size: 0.9em;
+  color: var(--quip-text-secondary);
+}
+
+/* Quiet Quip-styled footer */
+footer {
+  margin-top: 48px;
+  font-family: var(--doc-theme-ui-font-family);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--quip-ui-secondary);
+}
+
+footer hr {
+  width: 100%;
+  border-top: 1px solid var(--quip-border);
+  margin: 0 0 18px;
+}
+
+footer a {
+  color: var(--quip-ui-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--quip-border);
+  text-underline-offset: 2px;
+}
+
+footer a:hover {
+  color: var(--quip-action);
+  text-decoration-color: var(--quip-action);
+}
+
 @media (max-width: 600px) {
-    body {
-        padding: 24px 16px;
-    }
+  .pagecontents,
+  body.quip-standalone > .quip-doc {
+    padding: 20px 16px 56px;
+  }
+
+  .navbar {
+    margin-bottom: 24px;
+  }
 }
