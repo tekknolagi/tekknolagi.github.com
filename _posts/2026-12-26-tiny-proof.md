@@ -787,16 +787,19 @@ system, anyway; there's not much we can do with our current tiny STLC.
 
 **Second,**
 
-https://tobyjordan.com/blog/typed-lambda-calculus-curry-howard
+No recursion https://academicweb.nd.edu/~dchiang/teaching/pl/2025/stlc.html
 
-> Something broke when we added fix. fix (\x: τ. x)) has type τ for any τ you
-> choose. Hand the identity function to fix and you get a term of whatever type
-> you like. Under Curry-Howard, that means a proof of any proposition -
-> including false ones and contradictions.
+> No fixed-point combinator can be defined in the simply-typed lambda calculus
+> (because the fixed-point combinator could be used to write a non-halting
+> term, and that would contradict normalization).
 
 https://en.wikipedia.org/wiki/Lambda_cube
 
 https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/
+https://github.com/andrejbauer/minilcf
+https://augustss.blogspot.com/2007/10/simpler-easier-in-recent-paper-simply.html
+https://www.cs.princeton.edu/~appel/papers/flit.pdf
+https://github.com/Paper-Proof/paperproof
 
 ## Wrapping up
 
