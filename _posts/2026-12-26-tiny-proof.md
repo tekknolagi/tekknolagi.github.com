@@ -101,11 +101,11 @@ is this "tactics engine" that helps you generate the proof-program. Some of it
 is pretty mechanical like `intro` and `apply` but other tactics are more
 magical, like `grind`.
 
-TODO LCF
+(As an aside, this notion of tactics seems to stem from this thing called Logic
+for Computable Functions (LCF) in Edinburgh[^lcf] in the 1970s.)
 
-https://github.com/theoremprover-museum/LCF77
-
-https://github.com/kohlhase/CambridgeLCF
+[^lcf]: See [Edinburgh LCF](https://github.com/theoremprover-museum/LCF77) and
+    [Cambridge LCF](https://github.com/kohlhase/CambridgeLCF).
 
 I didn't like writing `apply` without understanding what it did behind the
 scenes, so here is a second version of the above theorem. Instead of writing
