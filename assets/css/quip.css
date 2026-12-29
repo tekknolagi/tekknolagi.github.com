@@ -122,6 +122,12 @@ blockquote.pull-quote {
     padding-left: 0;
 }
 
+blockquote.pull-quote p {
+    font-size: inherit;
+    line-height: inherit;
+    margin: 0;
+}
+
 q a,
 blockquote.pull-quote a {
     color: #a6a6a6;
@@ -233,6 +239,17 @@ div[data-section-style="6"] ul ul ul ul ul ul {
 div[data-section-style="7"] ul,
 ul.task-list {
     list-style-type: none;
+    padding-left: 20px;
+}
+
+li.task-list-item input.task-list-item-checkbox {
+    margin: 0 0.5em 0 0;
+    vertical-align: middle;
+}
+
+li.task-list-item:has(input:checked) {
+    text-decoration: line-through;
+    color: #808080;
 }
 
 div[data-section-style="7"] ul li:before {
@@ -261,13 +278,14 @@ table {
     border-spacing: 0;
     border-collapse: separate;
     border: solid 1px #bbb;
-    table-layout: fixed;
+    width: 100%;
     position: relative;
+    margin: 12px 0;
 }
 
 table th,
 table td {
-    padding: 2px 2px 0;
+    padding: 4px 8px;
     min-width: 1.5em;
     word-wrap: break-word;
 }
@@ -503,7 +521,7 @@ footer hr {
 /* Rouge syntax highlighting */
 .highlight,
 .highlight .w { color: #282828; background-color: #f2f2f2; }
-.highlight pre { margin: 0; }
+.highlight pre { margin: 0; text-shadow: none; }
 div.highlighter-rouge { margin: 1em 0; }
 .highlight .err { color: #9d0006; font-weight: bold; }
 .highlight .c, .highlight .ch, .highlight .cd, .highlight .cm, .highlight .cpf, .highlight .c1, .highlight .cs { color: #928374; font-style: italic; }
