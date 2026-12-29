@@ -222,6 +222,44 @@ a:hover {
   text-decoration: underline;
 }
 
+/* Quip document mention chips for internal site links */
+.container a[href^="/"]:not(:has(img)):not(:has(svg)):not(:has(object)),
+main.quip-doc a[href^="/"]:not(:has(img)):not(:has(svg)):not(:has(object)) {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 0 6px 0 5px;
+  margin: 0 1px;
+  border-radius: 4px;
+  background-color: rgba(61, 135, 245, 0.09);
+  color: var(--quip-action);
+  font-weight: 500;
+  text-decoration: none;
+  line-height: 1.35;
+  vertical-align: baseline;
+  transition: background-color 0.12s ease;
+}
+
+.container a[href^="/"]:not(:has(img)):not(:has(svg)):not(:has(object))::before,
+main.quip-doc a[href^="/"]:not(:has(img)):not(:has(svg)):not(:has(object))::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 13px;
+  flex-shrink: 0;
+  position: relative;
+  top: 2px;
+  background-color: var(--quip-action);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 1.5A1.5 1.5 0 0 1 4.5 0h5.379a1.5 1.5 0 0 1 1.06.44l2.622 2.62A1.5 1.5 0 0 1 14 4.122V14.5a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 3 14.5v-13zm1.5 0v13h8V4.5H9.5V1.5h-5zm1.5 5h4v1H6v-1zm0 2.5h4v1H6V9zm0 2.5h2.5v1H6v-1z'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 1.5A1.5 1.5 0 0 1 4.5 0h5.379a1.5 1.5 0 0 1 1.06.44l2.622 2.62A1.5 1.5 0 0 1 14 4.122V14.5a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 3 14.5v-13zm1.5 0v13h8V4.5H9.5V1.5h-5zm1.5 5h4v1H6v-1zm0 2.5h4v1H6V9zm0 2.5h2.5v1H6v-1z'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+.container a[href^="/"]:not(:has(img)):not(:has(svg)):not(:has(object)):hover,
+main.quip-doc a[href^="/"]:not(:has(img)):not(:has(svg)):not(:has(object)):hover {
+  background-color: rgba(61, 135, 245, 0.17);
+  text-decoration: none;
+}
+
 strong, b {
   font-weight: 700;
 }
