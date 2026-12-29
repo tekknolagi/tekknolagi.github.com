@@ -796,6 +796,8 @@ https://tobyjordan.com/blog/typed-lambda-calculus-curry-howard
 
 https://en.wikipedia.org/wiki/Lambda_cube
 
+https://federicocarrone.com/series/theorem-proving/building-a-tiny-theorem-prover-in-python/
+
 ## Wrapping up
 
 ### And and or
