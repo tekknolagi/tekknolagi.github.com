@@ -101,6 +101,10 @@ is this "tactics engine" that helps you generate the proof-program. Some of it
 is pretty mechanical like `intro` and `apply` but other tactics are more
 magical, like `grind`.
 
+TODO LCF
+
+https://github.com/theoremprover-museum/LCF77
+
 I didn't like writing `apply` without understanding what it did behind the
 scenes, so here is a second version of the above theorem. Instead of writing
 abbreviated words and appreviated variables all the time, it now has a lambda
@@ -752,6 +756,34 @@ and mutation. Feel free to do that as an exercise. Use `mutable`/`ref`.
 But is our checker correct?
 
 ## Who checks the checker
+
+There's at least three things I want to talk about here:
+
+1. Is our proof checker a sound implementation of the type theory?
+2. Is the type theory itself sound?
+3. What about the tactics?
+
+**First,** I dunno! I mean, probably. There's a reason why SML and OCaml and
+Haskell all look the way they do. I distinctly remember in our undergrad
+programming languages course having this feeling that implementing the Lisp
+interpreter or the type inference algorithm or whatever it was just being a
+direct translation of the typing rules.
+
+But we don't have any guarantee of that. We can write tests (and I did), but
+we are also writing the tests, so there's no guarantee the tests themselves are
+correct. They do a fine job of making sure the checker behaves consistently
+over time as it is modified, though.
+
+Also, as our guy Dijkstra said,
+
+> Program testing can be used to show the presence of bugs, but never to show
+> their absence!
+
+This motivates comparing our checker to other implementations of the same
+logic, or property based tests, or fuzzing, or something like that. A bigger
+system, anyway; there's not much we can do with our current tiny STLC.
+
+**Second,**
 
 ## Wrapping up
 
