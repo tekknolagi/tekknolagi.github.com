@@ -112,9 +112,6 @@ scenes, so here is a second version of the above theorem. Instead of writing
 abbreviated words and appreviated variables all the time, it now has a lambda
 term in it `(lambda (ha) (bc (ab ha)))`:
 
-TODO furthermore we took separate parameter syntax `imp_trans (ab: A -> B) (bc: B -> C) : A -> C` and turned it
-into `imp_trans: (A -> B) -> (B -> C) -> (A -> C)` without named parameters.
-This means we have to intro `intro ab` and `intro bc`
 
 ```lean
 theorem imp_trans1 (A B C : Prop): (A -> B) -> (B -> C) -> (A -> C) := by
@@ -125,11 +122,12 @@ theorem imp_trans1 (A B C : Prop): (A -> B) -> (B -> C) -> (A -> C) := by
 #print imp_trans1
 ```
 
-TODO you can also add type annotations `intro (ab : A -> B)` but Lean has type
-inference
+You can also add type annotations `intro (ab : A -> B)` if you want to keep
+things straight for yourself but Lean has type inference.
 
-You can sort of start to see the code but not the whole picture. There are
-still `intro` doing things behind your back. So we peel back the curtain more.
+From `imp_trans1`, you can sort of start to see the code but perhaps not the
+whole picture. There are still `intro` doing things behind your back. So we
+peel back the curtain more.
 
 ```lean
 theorem imp_trans2 (A B C : Prop): (A -> B) -> (B -> C) -> (A -> C) := by
