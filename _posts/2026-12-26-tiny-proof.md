@@ -128,7 +128,7 @@ things straight for yourself but Lean has type inference.
 
 From `imp_trans1`, you can sort of start to see the code but perhaps not the
 whole picture. There are still `intro` doing things behind your back. So we
-peel back the curtain more. Here I am adding types to the lambda parameters:
+pull back the curtain more. Here I am adding types to the lambda parameters:
 
 ```lean
 theorem imp_trans2 (A B C : Prop): (A -> B) -> (B -> C) -> (A -> C) := by
