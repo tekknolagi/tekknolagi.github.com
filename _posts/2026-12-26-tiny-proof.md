@@ -240,15 +240,16 @@ Since we have variables, we should also have variable type environments
 (contexts). This gives the names meaning. We will store the environments in an
 [association list](https://en.wikipedia.org/wiki/Association_list). This is
 equivalent to storing them in, say, a hash table, but instead uses a linked
-list of pairs. OCaml makes it very convenient to work with. Note that this
-linked list is immutable and we're going to be making a lot of partial copies
-of it and prepending to the front a lot. Whenever I say "modify the
-environment" or "add to the environment", I mean "make a new copy with the
-change done on that copy".
+list of pairs. OCaml makes it very convenient to work with.
 
 ```ocaml
 type ctx = (string * ty) list
 ```
+
+Note that this linked list is immutable and we're going to be making a lot of
+partial copies of it and prepending to the front a lot. Whenever I say "modify
+the environment" or "add to the environment", I mean "make a new copy with the
+change done on that copy".
 
 The last thing we do (really!) is to write a function to check the the proof. I
 called mine `infer` because it's inferring the type of the given expression.
