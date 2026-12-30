@@ -370,8 +370,8 @@ Onto the next rule. This one, number 3, is for typing lambda expressions.
   <span class="rule-name">(3)</span>
 </div>
 
-It reads "if we know using a context &Gamma; with the pair (x, &sigma;) added
-to it that an expression e has type &tau;, then `(lambda (x : σ) e)`
+It reads "if we know, using a context &Gamma; with the pair (x, &sigma;) added
+to it, that an expression e has type &tau;, then `(lambda (x : σ) e)`
 has type &sigma;&rarr;&tau;". Sort of defining the type of the lambda
 expression from the inside-out.
 
