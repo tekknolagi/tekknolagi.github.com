@@ -79,7 +79,8 @@ download Lean to run in your browser. When it loads, start poking at it. Try
 deleting the `sorry` and manually typing out the body above, line by line,
 watching the state change on the right.
 
-I tried following some tutorials and I played the [Natural Number
+To learn Lean and get a feeling for formal methods, I tried following some
+tutorials. I played the [Natural Number
 Game](https://adam.math.hhu.de/g/leanprover-community/nng4), which was really
 neat, but I had a hard time getting into it. I struggle with new notation,
 especially when I am lacking the theoretical background for the topic. And I
