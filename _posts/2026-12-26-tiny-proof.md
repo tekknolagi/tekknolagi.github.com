@@ -233,7 +233,7 @@ type expr =
 
 I also chose to call the constructors `Prop` and `Imp` because the goal is to
 do some proof checking. And I made `Prop` take an int because it would be less
-typing than typing a string. But I made `Var` take a string so I wouldn't
+keyboarding than typing a string. But I made `Var` take a string so I wouldn't
 accidentally confuse the two. It's not that important.
 
 Since we have variables, we should also have variable type environments
