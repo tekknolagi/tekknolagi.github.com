@@ -264,7 +264,7 @@ matching over the `expr` type to tell us how we handle each case of `Var`,
 `Lam`, and `App`. With any luck, they should map pretty neatly to OCaml code.
 Back to Wikipedia...
 
-Okay. Typing rules. Lots of Greek letters. We'll look at rules 1, 3, and 4
+...okay. Typing rules. Lots of Greek letters. We'll look at rules 1, 3, and 4
 since we are not implementing constants.
 
 The way you read these things is that you have a certain set of givens above
