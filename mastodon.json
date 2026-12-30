@@ -21,7 +21,7 @@
     "header_description": "",
     "followers_count": 640,
     "following_count": 291,
-    "statuses_count": 1610,
+    "statuses_count": 1612,
     "last_status_at": "2026-12-30",
     "hide_collections": false,
     "show_media": true,
@@ -84624,6 +84624,96 @@
           }
         ]
       },
+      "poll": null,
+      "quote_approval": {
+        "automatic": [
+          "public"
+        ],
+        "manual": [],
+        "current_user": "denied"
+      }
+    },
+    "117877062475546379": {
+      "id": "117877062475546379",
+      "created_at": "2026-12-30T20:07:11.632Z",
+      "in_reply_to_id": "117876952915131132",
+      "in_reply_to_account_id": "109365257021322354",
+      "sensitive": false,
+      "spoiler_text": "",
+      "visibility": "public",
+      "language": "en",
+      "uri": "https://mastodon.social/users/tekknolagi/statuses/117877062475546379",
+      "url": "https://mastodon.social/@tekknolagi/117877062475546379",
+      "replies_count": 0,
+      "reblogs_count": 0,
+      "favourites_count": 0,
+      "quotes_count": 0,
+      "edited_at": null,
+      "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://mas.to/@stevegis_ssg\" class=\"u-url mention\">@<span>stevegis_ssg</span></a></span> \ud83e\udd26 thank you</p>",
+      "reblog": null,
+      "application": {
+        "name": "Mastodon for Android",
+        "website": "https://app.joinmastodon.org/android"
+      },
+      "media_attachments": [],
+      "mentions": [
+        {
+          "id": "109365257021322354",
+          "username": "stevegis_ssg",
+          "url": "https://mas.to/@stevegis_ssg",
+          "acct": "stevegis_ssg@mas.to"
+        }
+      ],
+      "tags": [],
+      "emojis": [],
+      "tagged_collections": [],
+      "quote": null,
+      "card": null,
+      "poll": null,
+      "quote_approval": {
+        "automatic": [
+          "public"
+        ],
+        "manual": [],
+        "current_user": "denied"
+      }
+    },
+    "117876885119779566": {
+      "id": "117876885119779566",
+      "created_at": "2026-12-30T19:22:05.396Z",
+      "in_reply_to_id": "117871132783040882",
+      "in_reply_to_account_id": "109365257021322354",
+      "sensitive": false,
+      "spoiler_text": "",
+      "visibility": "public",
+      "language": "en",
+      "uri": "https://mastodon.social/users/tekknolagi/statuses/117876885119779566",
+      "url": "https://mastodon.social/@tekknolagi/117876885119779566",
+      "replies_count": 1,
+      "reblogs_count": 0,
+      "favourites_count": 1,
+      "quotes_count": 0,
+      "edited_at": null,
+      "content": "<p><span class=\"h-card\" translate=\"no\"><a href=\"https://mas.to/@stevegis_ssg\" class=\"u-url mention\">@<span>stevegis_ssg</span></a></span> where is this data from? MWRA stopped publishing numbers</p>",
+      "reblog": null,
+      "application": {
+        "name": "Mastodon for Android",
+        "website": "https://app.joinmastodon.org/android"
+      },
+      "media_attachments": [],
+      "mentions": [
+        {
+          "id": "109365257021322354",
+          "username": "stevegis_ssg",
+          "url": "https://mas.to/@stevegis_ssg",
+          "acct": "stevegis_ssg@mas.to"
+        }
+      ],
+      "tags": [],
+      "emojis": [],
+      "tagged_collections": [],
+      "quote": null,
+      "card": null,
       "poll": null,
       "quote_approval": {
         "automatic": [
