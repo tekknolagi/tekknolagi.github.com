@@ -329,6 +329,10 @@ This is an association list lookup. It means that the result of inferring the
 type of `infer [(Var "x", some_type)] (Var "x")` is `some_type`. Let's fill it
 in.
 
+The implied "else" (if it was *not* found) is that it's either in another rule
+or the program is invalid, potentially suggesting we raise an exception.
+Typically the rules only prescribe behavior for valid inputs.
+
 ```ocaml
 let rec infer (ctx : ctx) (e : expr) : ty =
   match e with
